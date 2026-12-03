@@ -51,9 +51,17 @@ especially one that lands in a **public** repo — creates real legal and job-lo
 A resume doesn't need it: it's built from her own recollection of her work and skills, which she
 can describe freely (that's what `brag-sheet.md` is for).
 
-If you want an **upload helper**, a safe version is one where *Sudha uploads her own documents*
-(an existing resume, certificates, a photo) to assemble this kit — never captures of a corporate
-machine's screen. Happy to build that on request.
+A safe upload helper **is** included: `upload.html`. Sudha uploads *her own* documents
+(an existing resume, certificates, a photo) and/or types her details; it saves them into the
+git-ignored `uploads/` folder. She then tells the Claude session **"process the uploads"** and
+Claude reads/translates them, updates the resume + `data/profile.json`, and pushes. Work-laptop
+screenshots are never part of this.
+
+### Upload → build flow
+1. Open `upload.html` (locally or on the live site).
+2. Add files and/or fill the quick-detail fields → **Save to toolkit** → pick the `uploads/` folder.
+3. In the Claude session, say **`process the uploads`**.
+4. Claude updates the documents and pushes; the private source files in `uploads/` stay unpublished.
 
 ## License
 Personal use.

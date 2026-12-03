@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sudha — Upload Your Documents</title>
+<style>
+  :root{--accent:#1f3a5f;--accent2:#2f6db0;--ink:#1a1a1a;--muted:#5a6472;--bg:#eef1f5;--ok:#1a7f4b;--warn:#b25b00;}
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;}
+  .hero{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;padding:34px 22px;text-align:center;}
+  .hero h1{margin:0;font-size:1.7rem;}
+  .hero p{margin:6px 0 0;opacity:.92;}
+  .wrap{max-width:760px;margin:22px auto 60px;padding:0 18px;}
+  .card{background:#fff;border-radius:12px;padding:22px;box-shadow:0 4px 18px rgba(20,40,80,.08);border:1px solid #e3e8ef;margin-bottom:18px;}
+  h2{color:var(--accent);font-size:1.1rem;margin:0 0 4px;}
+  .hint{color:var(--muted);font-size:.9rem;margin:0 0 14px;}
+  .drop{border:2px dashed #b9c4d4;border-radius:12px;padding:30px;text-align:center;color:var(--muted);cursor:pointer;transition:.12s;background:#fafcff;}
+  .drop.over{border-color:var(--accent2);background:#eef5ff;color:var(--accent);}
+  .drop b{color:var(--accent);}
+  .files{list-style:none;padding:0;margin:14px 0 0;}
+  .files li{display:flex;justify-content:space-between;background:#f3f6fa;border-radius:8px;padding:7px 12px;margin-bottom:6px;font-size:.9rem;}
+  .files .rm{color:#c0392b;cursor:pointer;border:none;background:none;font-size:.9rem;}
+  label{display:block;font-weight:600;color:var(--accent);font-size:.9rem;margin:12px 0 4px;}
+  input,textarea{width:100%;font:inherit;padding:9px 11px;border:1px solid #cdd6e2;border-radius:8px;background:#fff;}
+  textarea{min-height:90px;resize:vertical;}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .btn{font:inherit;font-size:1rem;cursor:pointer;border:none;background:var(--accent);color:#fff;padding:13px 20px;border-radius:9px;width:100%;margin-top:6px;}
+  .btn:hover{background:var(--accent2);}
+  .status{margin-top:14px;padding:12px 14px;border-radius:9px;font-size:.92rem;display:none;}
+  .status.ok{display:block;background:#e6f5ec;color:var(--ok);border:1px solid #a7d9bd;}
+  .status.err{display:block;background:#fdecea;color:#b4231a;border:1px solid #f1b0ab;}
+  .steps{background:#fff6d6;border:1px solid #e9d27a;border-radius:10px;padding:14px 16px;font-size:.9rem;color:#5a4a00;}
+  code{background:#eef1f5;padding:1px 5px;border-radius:4px;}
+  @media (max-width:560px){.row{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <h1>Upload your documents</h1>
+  <p>Add your own files and details — this becomes your resume kit.</p>
+</header>
+
+<div class="wrap">
+  <div class="card">
+    <h2>1 · Your files <span style="font-weight:400;color:var(--muted);font-size:.85rem">(optional)</span></h2>
+    <p class="hint">Drag in anything that describes your work: an old resume, certificates, a photo. Only upload your <b>own</b> documents — not screenshots of a work/client laptop.</p>
+    <div class="drop" id="drop">
+      <div><b>Click to choose files</b> or drag them here</div>
+      <div style="font-size:.82rem;margin-top:6px">PDF, Word, text, or images</div>
+    </div>
+    <input type="file" id="picker" multiple hidden>
+    <ul class="files" id="fileList"></ul>
+  </div>
+
+  <div class="card">
+    <h2>2 · Quick details <span style="font-weight:400;color:var(--muted);font-size:.85rem">(fill what you can)</span></h2>
+    <p class="hint">Type freely — plain notes are fine. This is what turns into real resume content.</p>
+    <div class="row">
+      <div><label>Target job title</label><input id="title" placeholder="e.g. Managed File Transfer Engineer"></div>
+      <div><label>Personal email</label><input id="email" placeholder="you@gmail.com"></div>
+    </div>
+    <div class="row">
+      <div><label>LinkedIn URL</label><input id="linkedin" placeholder="linkedin.com/in/..."></div>
+      <div><label>Work authorization</label><input id="auth" placeholder="e.g. H-1B / GC / Citizen"></div>
+    </div>
+    <label>Short summary about you (2–3 sentences)</label>
+    <textarea id="summary" placeholder="Who you are, what you specialize in, what you're looking for next."></textarea>
+    <label>Key accomplishments (one per line, add numbers if you can)</label>
+    <textarea id="accomplishments" placeholder="Resolved ~N incidents/week within SLA...&#10;Automated a manual step, saving X hours...&#10;Onboarded N partners with zero exceptions..."></textarea>
+    <label>Skills / tools you actually used</label>
+    <textarea id="skills" placeholder="e.g. Connect:Direct, SFTP, PGP, Autosys, Linux, ServiceNow, Python..."></textarea>
+    <div class="row">
+      <div><label>Job titles (per company)</label><input id="titles" placeholder="Infosys: ...; Skill Voice: ...; Satven: ..."></div>
+      <div><label>Education</label><input id="education" placeholder="Degree, University, Year"></div>
+    </div>
+    <label>Certifications</label>
+    <input id="certs" placeholder="e.g. ITIL Foundation (or leave blank)">
+  </div>
+
+  <div class="card">
+    <h2>3 · Save to your toolkit</h2>
+    <p class="hint">Click below and choose the <code>sudha-profile/uploads</code> folder when asked. Your files and details are saved there for Claude to turn into your resume.</p>
+    <button class="btn" id="save">💾 Save to toolkit</button>
+    <div class="status" id="status"></div>
+  </div>
+
+  <div class="steps">
+    <b>Last step:</b> after saving, tell your Claude session: <code>process the uploads</code> — it will read your files, build your resume and cover letter, and update the site. Your uploaded source files stay private (they are not published).
+  </div>
+</div>
+
+<script>
+const picked = []; // {name, file}
+const drop = document.getElementById('drop');
+const picker = document.getElementById('picker');
+const list = document.getElementById('fileList');
+const status = document.getElementById('status');
+
+function render(){
+  list.innerHTML = '';
+  picked.forEach((f,i)=>{
+    const li = document.createElement('li');
+    const span = document.createElement('span');
+    span.textContent = f.name + '  (' + Math.ceil(f.file.size/1024) + ' KB)';
+    const btn = document.createElement('button');
+    btn.className='rm'; btn.textContent='remove';
+    btn.onclick=()=>{picked.splice(i,1);render();};
+    li.appendChild(span); li.appendChild(btn); list.appendChild(li);
+  });
+}
+function addFiles(fileArr){
+  for(const f of fileArr){ picked.push({name:f.name, file:f}); }
+  render();
+}
+drop.onclick=()=>picker.click();
+picker.onchange=e=>addFiles(e.target.files);
+['dragover','dragenter'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over');}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over');}));
+drop.addEventListener('drop',e=>{ if(e.dataTransfer.files.length) addFiles(e.dataTransfer.files); });
+
+function gatherDetails(){
+  const g = id => document.getElementById(id).value.trim();
+  return {
+    saved_at: new Date().toISOString(),
+    target_title: g('title'),
+    email_personal: g('email'),
+    linkedin: g('linkedin'),
+    work_authorization: g('auth'),
+    summary_notes: g('summary'),
+    accomplishments: g('accomplishments').split('\n').map(s=>s.trim()).filter(Boolean),
+    skills: g('skills'),
+    job_titles: g('titles'),
+    education: g('education'),
+    certifications: g('certs'),
+    attached_files: picked.map(f=>f.name)
+  };
+}
+function show(msg, ok){ status.className='status '+(ok?'ok':'err'); status.innerHTML=msg; }
+
+document.getElementById('save').onclick = async ()=>{
+  const details = gatherDetails();
+  // Preferred path: write straight into a chosen local folder.
+  if(window.showDirectoryPicker){
+    try{
+      const dir = await window.showDirectoryPicker({mode:'readwrite'});
+      // details JSON
+      let fh = await dir.getFileHandle('intake.json',{create:true});
+      let w = await fh.createWritable(); await w.write(JSON.stringify(details,null,2)); await w.close();
+      // each uploaded file
+      for(const f of picked){
+        const safe = f.name.replace(/[^\w.\- ]+/g,'_');
+        fh = await dir.getFileHandle(safe,{create:true});
+        w = await fh.createWritable(); await w.write(f.file); await w.close();
+      }
+      show('✅ Saved <b>'+picked.length+'</b> file(s) and your details into the folder.<br>Now tell Claude: <code>process the uploads</code>', true);
+      return;
+    }catch(err){
+      if(err && err.name==='AbortError'){ show('Folder choice was cancelled. Try again, or use the download fallback below by clicking Save once more.', false); return; }
+      // fall through to download fallback
+    }
+  }
+  // Fallback: download the JSON; files must be copied manually.
+  const blob = new Blob([JSON.stringify(details,null,2)],{type:'application/json'});
+  const a = document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='intake.json'; a.click();
+  show('Your browser can\'t write to a folder directly, so <b>intake.json</b> was downloaded.<br>Move it (and your files) into the <code>sudha-profile/uploads</code> folder, then tell Claude: <code>process the uploads</code>', true);
+};
+</script>
+</body>
+</html>
