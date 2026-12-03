@@ -12,3 +12,6 @@ Thumbs.db
 screenshots/
 uploads/
 *.secret
+
+# Raw imports (may contain work-machine screenshots) - never commit
+data/import/

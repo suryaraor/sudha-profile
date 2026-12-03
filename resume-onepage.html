@@ -4,16 +4,81 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sudha Rayarao — One-Page Resume</title>
-<link rel="stylesheet" href="assets/resume.css">
 <style>
-  .sheet{padding:0.4in 0.55in;}
-  h1{font-size:19pt;}
-  body{font-size:9.7pt;}
-  h2{margin:10px 0 4px;font-size:10.5pt;}
-  .job{margin-bottom:7px;}
-  li{margin-bottom:1.5px;}
-  .skills-grid{grid-template-columns:130px 1fr;gap:2px 10px;font-size:9.5pt;}
-  @media print{ @page{size:Letter;margin:0.38in;} }
+  :root{
+    --blue:#2b5d93;
+    --blue-dark:#1f4a78;
+    --ink:#1f1f1f;
+    --head:#1f4a78;
+    --rule:#9db8d6;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:"Calibri","Segoe UI",Arial,Helvetica,sans-serif;
+    color:var(--ink);background:#eceff3;font-size:10.6pt;line-height:1.4;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+  .toolbar{max-width:8.5in;margin:16px auto 0;display:flex;gap:10px;justify-content:flex-end;}
+  .btn{font:inherit;font-size:10pt;cursor:pointer;border:1px solid var(--blue-dark);background:var(--blue-dark);
+       color:#fff;padding:8px 14px;border-radius:6px;text-decoration:none;}
+  .btn.secondary{background:#fff;color:var(--blue-dark);}
+
+  .sheet{
+    width:8.5in;min-height:11in;margin:16px auto 24px;background:#fff;
+    display:grid;grid-template-columns:2.85in 1fr;box-shadow:0 2px 14px rgba(0,0,0,.12);
+  }
+
+  /* ---------- left sidebar ---------- */
+  .side{
+    background:linear-gradient(180deg,var(--blue) 0%,var(--blue-dark) 100%);
+    color:#fff;position:relative;padding:0.12in 0.12in 0.3in;
+  }
+  .photo{
+    width:1.7in;height:1.45in;background:#fff;position:relative;z-index:2;
+    display:flex;align-items:center;justify-content:center;overflow:hidden;
+  }
+  .photo img{width:100%;height:100%;object-fit:cover;display:block;}
+  .photo .initials{font-size:34pt;font-weight:700;color:var(--blue-dark);letter-spacing:2px;}
+  .frame{
+    border:1.5px solid rgba(255,255,255,.75);border-radius:0 26px 26px 26px;
+    margin:-0.45in 0.05in 0 0.18in;padding:0.6in 0.16in 0.25in;min-height:9.1in;
+  }
+  .id{text-align:center;margin-bottom:0.28in;}
+  .id h1{font-size:17pt;letter-spacing:.8px;margin:0;text-transform:uppercase;font-weight:700;}
+  .id .title{font-size:11.5pt;font-weight:700;margin:2px 0 6px;color:#e8f0fa;}
+  .id .contact{font-size:9pt;margin:2px 0;color:#f1f5fb;}
+  .id a{color:#fff;}
+
+  .side h2{
+    font-size:12.5pt;margin:0.16in 0 6px;font-weight:700;display:flex;align-items:center;gap:8px;
+  }
+  .side h2::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.85);}
+  .side ul{margin:0;padding-left:14px;}
+  .side li{font-size:9.5pt;margin-bottom:7px;color:#eef3fa;line-height:1.28;}
+  .side li b{color:#fff;font-weight:700;}
+
+  /* ---------- right column ---------- */
+  .main{padding:0.42in 0.38in 0.3in 0.3in;}
+  .main h2{font-size:14pt;color:var(--head);margin:0 0 5px;font-weight:700;}
+  .main section{padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--rule);}
+  .main section:last-child{border-bottom:none;margin-bottom:0;}
+  .main p{margin:0 0 5px;}
+  .job{margin-bottom:8px;}
+  .job:last-child{margin-bottom:0;}
+  .job-head{color:var(--head);font-weight:700;font-size:11pt;margin-bottom:2px;}
+  .job-head .when{font-weight:700;}
+  .main ul{margin:2px 0 0;padding-left:16px;}
+  .main li{margin-bottom:4px;}
+  .placeholder{background:#fff6d6;border-bottom:1px dotted #c9a200;}
+
+  @media print{
+    body{background:#fff;}
+    .toolbar{display:none;}
+    .sheet{margin:0;box-shadow:none;}
+    .placeholder{background:none;border:none;}
+    @page{size:Letter;margin:0;}
+  }
 </style>
 </head>
 <body>
@@ -23,67 +88,82 @@
 </div>
 
 <main class="sheet">
-  <header>
-    <h1>Sudha Rayarao</h1>
-    <p class="headline">Business Analyst · Data Warehouse · Banking &amp; Financial Systems</p>
-    <p class="contact">
-      Kansas City, MO &nbsp;•&nbsp; (747) 400-9177 &nbsp;•&nbsp;
-      sudha.rayarao@gmail.com &nbsp;•&nbsp;
-      linkedin.com/in/sudharayarao
-    </p>
-  </header>
-
-  <section>
-    <h2>Summary</h2>
-    <p class="summary">Business Analyst with 10+ years across Data Warehouse, Banking and Financial systems. Deep experience with Oracle SQL, Hive, Hadoop and Unix/Linux; strong track record in requirements analysis, UAT, production support and global rollout across EMEA, APAC and NAM for complex treasury and financial-reporting platforms.</p>
-  </section>
-
-  <section>
-    <h2>Core Skills</h2>
-    <div class="skills-grid">
-      <div class="k">Analysis</div><div>Requirements Analysis, Data Warehouse Testing, Source-to-Target &amp; Data Reconciliation, UAT, SIT, Regression, Production Validation</div>
-      <div class="k">Data</div><div>Oracle SQL, Hive/HQL, Hadoop, Data Lineage &amp; Data Lake Validation</div>
-      <div class="k">Platforms</div><div>Unix/Linux, Shell scripting, Autosys, Tectia Secure File Transfer, Batch Processing</div>
-      <div class="k">Tools</div><div>JIRA, Confluence, Excel (Pivot/VLOOKUP/XLOOKUP), Agile Scrum</div>
-      <div class="k">Domain</div><div>Citi FTP, Treasury, Deposits, Cards, OTC, CTI Portfolios; downstream systems Olympus, Intellect, Full Suite</div>
+  <!-- ================= LEFT SIDEBAR ================= -->
+  <aside class="side">
+    <!-- To add a photo, save it as assets/photo.jpg; the initials show until then. -->
+    <div class="photo">
+      <img src="assets/photo.jpg" alt="Sudha Rayarao"
+           onerror="this.remove();document.querySelector('.photo .initials').hidden=false;">
+      <span class="initials" hidden>SR</span>
     </div>
-  </section>
 
-  <section>
-    <h2>Experience</h2>
-    <div class="job">
-      <div class="job-head">
-        <span class="job-title">Infosys Limited — Business Analyst · Client: Citi (FTP)</span>
-        <span class="job-meta">Oct 2021 – Present</span>
+    <div class="frame">
+      <div class="id">
+        <h1>Sudha Rayarao</h1>
+        <p class="title">Business Analyst</p>
+        <p class="contact">Kansas City, MO &nbsp;|&nbsp; (747) 400-9177</p>
+        <p class="contact">sudha.rayarao@gmail.com &nbsp;|&nbsp;
+          <a href="https://linkedin.com/in/sudharayarao">LinkedIn</a></p>
       </div>
+
+      <h2>Skills / CV</h2>
       <ul>
-        <li>Business analysis &amp; data validation for Citi's Funds Transfer Pricing platform — requirements, source-to-target validation, SQL reconciliation, UAT and production support for profitability, liquidity and risk reporting.</li>
-        <li>Partnered with business and management teams to gather requirements, define scope and report status.</li>
-        <li>Coordinated global rollout across EMEA, APAC and NAM (Canada, Germany, Ireland, LATAM, Singapore, Hong Kong) with zero critical issues during stabilization.</li>
-        <li>Coordinated with downstream teams — Olympus, Intellect and Full Suite — for feed integration and validation; scheduled jobs via Autosys on Oracle/Hive/Hadoop.</li>
-        <li>Managed defects in JIRA and maintained requirements and artifacts in Confluence.</li>
+        <li><b>Analysis:</b> Requirements Analysis, Data Warehouse Testing, Source-to-Target &amp; Data Reconciliation, Data Lineage</li>
+        <li><b>Testing:</b> UAT, SIT, Regression, Functional Testing, Production Validation, Defect Lifecycle</li>
+        <li><b>Data:</b> Oracle SQL, Hive / HQL, Hadoop, Data Lake Validation</li>
+        <li><b>Platforms:</b> Unix / Linux, Shell Scripting, Autosys, Tectia Secure File Transfer, Batch Processing</li>
+        <li><b>Tools:</b> JIRA, Confluence, Excel (Pivot Tables, VLOOKUP / XLOOKUP)</li>
+        <li><b>Domain:</b> Funds Transfer Pricing, Treasury, Deposits, Cards, OTC, Balance Sheet &amp; Profitability Reporting</li>
+        <li><b>Ways of working:</b> Agile Scrum, Stakeholder Management, Go-Live &amp; Release Readiness</li>
+      </ul>
+
+      <h2>Academics / Certifications</h2>
+      <ul>
+        <li>Bachelor's Degree — JNTU Hyderabad, India <span class="placeholder">[Year]</span></li>
       </ul>
     </div>
-    <div class="job">
-      <div class="job-head">
-        <span class="job-title">Skill Voice — <span class="placeholder">[Title]</span></span>
-        <span class="job-meta">Jul 2019 – Feb 2020 · Lee's Summit, MO</span>
-      </div>
-      <ul><li class="placeholder">[Role, technologies, outcome.]</li></ul>
-    </div>
-    <div class="job">
-      <div class="job-head">
-        <span class="job-title">Satven — <span class="placeholder">[Title]</span></span>
-        <span class="job-meta">May 2008 – Dec 2011 · Hyderabad, India</span>
-      </div>
-      <ul><li class="placeholder">[Role, technologies, outcome.]</li></ul>
-    </div>
-  </section>
+  </aside>
 
-  <section>
-    <h2>Education</h2>
-    <p>Bachelor's Degree — JNTU Hyderabad, India <span class="placeholder">[Year]</span></p>
-  </section>
+  <!-- ================= RIGHT COLUMN ================= -->
+  <div class="main">
+    <section>
+      <h2>About Me</h2>
+      <p>Business Analyst with <b>10+ years</b> of experience across <b>Data Warehouse, Banking and Financial Systems</b>.
+        Strong expertise in <b>Oracle SQL, Hive, Hadoop and Unix/Linux</b>, with large-scale data validation across enterprise data platforms.</p>
+      <p>Proven track record in <b>requirements analysis, UAT, release management, production support</b> and
+        <b>global rollout across EMEA, APAC and NAM</b> for complex treasury and financial-reporting systems.
+        Skilled in <b>JIRA, Confluence, Autosys</b> and advanced Excel, with clear communication across business and management teams.</p>
+    </section>
+
+    <section>
+      <h2>Professional Experience</h2>
+
+      <div class="job">
+        <div class="job-head">Business Analyst – Citi, Funds Transfer Pricing | Infosys <span class="when">(Oct 2021 – Present)</span></div>
+        <ul>
+          <li>Led analysis and validation for an <b>enterprise financial data warehouse</b> supporting Treasury, Deposits, Cards, OTC and Portfolio Management.</li>
+          <li>Partnered with <b>business and management teams</b> to gather requirements, define scope and report status for new implementations and enhancements.</li>
+          <li>Coordinated <b>global rollout across EMEA, APAC and NAM</b> — go-lives in Canada, Germany, Ireland, LATAM, Singapore and Hong Kong — with <b>zero critical issues</b> during stabilization.</li>
+          <li>Validated RAW, PRE, MERGE and FINAL data layers with <b>source-to-target reconciliation</b> across Oracle, Hive and Hadoop using <b>SQL and HQL</b>.</li>
+          <li>Built <b>SQL-based data-validation strategies</b> that improved defect detection and data quality.</li>
+          <li>Ran <b>Pre-UAT and UAT</b> with business stakeholders for accounting, treasury and maintenance processes, ensuring production readiness.</li>
+          <li>Worked with <b>downstream reporting teams</b> on feed integration, outbound configurations and validation.</li>
+          <li>Validated outbound files, batch processes and job runs using <b>Autosys, Tectia and Unix/Linux</b>.</li>
+          <li>Managed the defect lifecycle in <b>JIRA</b>; maintained requirements, data models, business rules and <b>data lineage</b> documentation in <b>Confluence</b>.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-head"><span class="placeholder">[Title]</span> – Skill Voice, Lee's Summit, MO <span class="when">(Jul 2019 – Feb 2020)</span></div>
+        <ul><li class="placeholder">[Add 1–2 lines: role, technologies and outcome.]</li></ul>
+      </div>
+
+      <div class="job">
+        <div class="job-head"><span class="placeholder">[Title]</span> – Satven, Hyderabad, India <span class="when">(May 2008 – Dec 2011)</span></div>
+        <ul><li class="placeholder">[Add 1–2 lines: early-career role, technologies and responsibilities.]</li></ul>
+      </div>
+    </section>
+  </div>
 </main>
 </body>
 </html>
