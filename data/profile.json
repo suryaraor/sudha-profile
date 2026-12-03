@@ -2,55 +2,56 @@
   "_instructions": "Single source of truth, built from Sudha's own resume draft. [BRACKETS] = please confirm/replace. Do not list the 'recommended' certifications as earned until she actually has them.",
 
   "name": "Sudha Rayarao",
-  "headline": "Senior QA Analyst · Data Warehouse Testing · Financial Systems",
-  "recruiter_headline": "Senior QA Analyst | Data Warehouse Testing | ETL Testing | Oracle SQL | Financial Services | Banking & Treasury Systems | UAT | Data Validation | Production Support",
+  "headline": "Business Analyst · Data Warehouse · Banking & Financial Systems",
+  "recruiter_headline": "Business Analyst | Data Warehouse | Oracle SQL | Financial Services | Banking & Treasury Systems | UAT | Data Validation | Requirements & Stakeholder Management",
   "location": "Kansas City, MO, USA",
   "phone": "(747) 400-9177",
-  "email_personal": "[your-personal-email@gmail.com]",
-  "email_note": "sudha.rayarao@infosys.com is her Infosys work address - do NOT use it on a public resume or for applications.",
+  "email_personal": "sudha.rayarao@gmail.com",
+  "email_note": "sudha.rayarao@infosys.com is her Infosys work address - do NOT use it on a public resume or for applications. Personal email above is used instead.",
   "linkedin": "linkedin.com/in/sudharayarao",
   "work_authorization": "[confirm - e.g. H-1B / GC / Citizen]",
 
-  "summary": "Senior QA Analyst with 10+ years of experience in Data Warehouse Testing, ETL Validation, Financial Systems and Banking Domain applications. Expertise in Oracle SQL, Hive, Hadoop and Unix/Linux environments, with large-scale data validation across enterprise data platforms. Proven track record in UAT, release management, production support and global go-live initiatives. Skilled in JIRA, Confluence, Tectia, advanced Excel analysis and data reconciliation for complex financial and treasury systems.",
+  "summary": "Business Analyst with 10+ years of experience across Data Warehouse, Financial Systems and Banking Domain applications. Expertise in Oracle SQL, Hive, Hadoop and Unix/Linux environments, with large-scale data validation across enterprise data platforms. Proven track record in requirements analysis, UAT, release management, production support and global rollout across EMEA, APAC and NAM regions. Skilled in JIRA, Confluence, Autosys, Tectia, advanced Excel analysis and data reconciliation for complex financial and treasury systems, with strong communication across business and management teams.",
 
-  "target_roles": ["Senior QA Analyst", "Senior Data QA Lead", "ETL Test Lead", "Data QA Engineer", "Financial Data Analyst"],
+  "target_roles": ["Business Analyst", "Senior Business Analyst", "Data / Systems Analyst", "Financial Data Analyst"],
 
   "skills": {
-    "data_and_testing": ["ETL Testing", "Data Warehouse Testing", "Data Validation", "Data Reconciliation", "Source-to-Target Validation", "Data Lineage Validation", "UAT", "SIT", "Regression Testing", "Functional Testing", "Production Validation"],
+    "data_and_analysis": ["Requirements Analysis", "Data Warehouse Testing", "Data Validation", "Data Reconciliation", "Source-to-Target Validation", "Data Lineage Validation", "UAT", "SIT", "Regression Testing", "Functional Testing", "Production Validation"],
     "databases_big_data": ["Oracle SQL", "Oracle Database", "Hive / HQL", "Hadoop", "Distributed Data Processing", "Data Lake Validation"],
-    "platforms_scripting": ["Unix / Linux", "Shell / Bash Scripting", "File Transfer Monitoring", "Job Execution Validation", "Batch Processing"],
+    "platforms_scheduling": ["Unix / Linux", "Shell / Bash Scripting", "Autosys (job scheduling)", "File Transfer Monitoring", "Job Execution Validation", "Batch Processing"],
     "data_transfer": ["Tectia Secure File Transfer", "Financial Feed Validation"],
     "tools": ["JIRA", "Confluence", "Microsoft Excel (Pivot Tables, VLOOKUP/XLOOKUP, conditional formulas)"],
     "methodologies": ["Agile Scrum", "UAT Management", "Defect Lifecycle Management"],
     "banking_domain": ["Citi Funds Transfer Pricing (FTP)", "Treasury Products", "Deposits", "Cards", "CTI Portfolios", "OTC Products", "Balance Sheet Management", "Profitability Reporting", "FRS BU", "Treasury Firm Accounts", "Treasury GOC", "Downstream / Outbound Feed Validation"],
-    "leadership": ["Stakeholder Management", "Go-Live Coordination", "Release Readiness", "Cross-Functional Collaboration", "Business Communication"]
+    "downstream_systems": ["Olympus", "Intellect", "Full Suite"],
+    "leadership": ["Business & Management Team Communication", "Stakeholder Management", "Go-Live Coordination", "Release Readiness", "Cross-Functional Collaboration"]
   },
 
   "experience": [
     {
       "company": "Infosys Limited",
-      "title": "Senior QA Analyst / Tester",
+      "title": "Business Analyst",
       "client": "Citi - Funds Transfer Pricing (FTP) program",
       "location": "Richardson, TX (office of record) / Remote - Kansas City, MO",
       "start": "Oct 2021",
       "end": "Present",
-      "intro": "Supported data warehouse and ETL testing for Citi's Funds Transfer Pricing (FTP) platform across banking and treasury products - performing source-to-target validation, SQL-based data reconciliation, UAT and production support to ensure accurate profitability, liquidity and risk reporting across global financial portfolios.",
+      "intro": "Supported the data warehouse for Citi's Funds Transfer Pricing (FTP) platform across banking and treasury products - gathering and validating business requirements, performing source-to-target and SQL-based data reconciliation, running UAT and providing production support to ensure accurate profitability, liquidity and risk reporting across global financial portfolios.",
       "bullets": [
-        "Led testing activities for enterprise-scale financial data warehouse initiatives supporting Treasury, Deposits, Cards, OTC, CTI and Portfolio Management domains.",
-        "Executed end-to-end validation of RAW, PRE, MERGE and FINAL data layers across complex ETL pipelines.",
-        "Developed and executed SQL-based data validation strategies, improving defect detection and data quality.",
-        "Executed source-to-target data reconciliation across Oracle, Hive and Hadoop platforms using SQL and HQL queries.",
-        "Supported multiple successful global go-lives across Canada, Germany, Ireland, LATAM, Singapore and Hong Kong programs with zero critical issues during stabilization.",
-        "Conducted Pre-UAT and UAT testing with business stakeholders for FRS BU, Treasury Firm Accounts, Treasury GOC processing, maintenance uploads, outbound configurations and downstream feed integrations - ensuring production readiness.",
-        "Performed validation of outbound files, batch processes and data transmissions using Tectia and Unix/Linux environments.",
-        "Partnered with developers, business analysts, data engineers and production-support teams to resolve critical defects and reduce release risk.",
-        "Created test cases, executed functional and regression testing, documented defects and tracked resolution through JIRA; maintained testing artifacts in Confluence.",
+        "Led analysis and validation activities for enterprise-scale financial data warehouse initiatives supporting Treasury, Deposits, Cards, OTC, CTI and Portfolio Management domains.",
+        "Partnered with business and management teams to gather requirements, define scope and report status for new implementations and enhancements.",
+        "Coordinated global rollout across EMEA, APAC and NAM regions - supporting go-lives in Canada, Germany, Ireland, LATAM, Singapore, Hong Kong and other countries worldwide, with zero critical issues during stabilization.",
+        "Validated RAW, PRE, MERGE and FINAL data layers and executed source-to-target reconciliation across Oracle, Hive and Hadoop using SQL and HQL queries.",
+        "Developed and executed SQL-based data-validation strategies, improving defect detection and data quality.",
+        "Coordinated with downstream teams - Olympus, Intellect and Full Suite - for feed integration, outbound configurations and downstream validation.",
+        "Conducted Pre-UAT and UAT with business stakeholders for FRS BU, Treasury Firm Accounts, Treasury GOC processing and maintenance uploads - ensuring production readiness.",
+        "Validated outbound files, batch processes and job execution using Autosys, Tectia and Unix/Linux environments.",
+        "Managed defect lifecycle and tracked progress in JIRA; maintained requirements and supporting artifacts in Confluence.",
         "Analyzed and documented data models, table structures, business rules, metadata and data lineage for enterprise data-governance initiatives."
       ]
     },
     {
       "company": "Skill Voice",
-      "title": "[QA Analyst / Tester - confirm]",
+      "title": "[Business Analyst / Analyst - confirm]",
       "location": "Lee's Summit, MO",
       "start": "Jul 2019",
       "end": "Feb 2020",
@@ -58,7 +59,7 @@
     },
     {
       "company": "Satven",
-      "title": "[QA / Software Engineer - confirm]",
+      "title": "[Analyst / Engineer - confirm]",
       "location": "Hyderabad, India",
       "start": "May 2008",
       "end": "Dec 2011",
@@ -75,9 +76,9 @@
       ]
     },
     {
-      "name": "Global Go-Live Support",
+      "name": "Global Rollout Support (EMEA / APAC / NAM)",
       "bullets": [
-        "Participated in deployment validation and post-production support activities.",
+        "Supported deployment validation and post-production activities across EMEA, APAC and NAM regions.",
         "Supported multiple regional go-lives with zero critical issues reported during stabilization periods."
       ]
     },

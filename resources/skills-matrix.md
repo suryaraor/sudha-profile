@@ -3,10 +3,11 @@
 Rate each: ✅ strong · 🟡 working knowledge · ⬜ not me (delete it).
 Only keep skills you can discuss confidently in an interview. These are pulled from your resume.
 
-## ETL & Data Warehouse Testing (core)
+## Business Analysis & Data Warehouse (core)
 | Skill | Rating |
 |---|---|
-| ETL Testing | ✅ |
+| Requirements Analysis & Documentation | ✅ |
+| Business & Management Team Communication | ✅ |
 | Data Warehouse Testing | ✅ |
 | Source-to-Target Validation | ✅ |
 | Data Reconciliation | ✅ |
@@ -28,6 +29,7 @@ Only keep skills you can discuss confidently in an interview. These are pulled f
 |---|---|
 | Unix / Linux | ✅ |
 | Shell / Bash scripting | 🟡 |
+| Autosys (job scheduling) | ✅ |
 | Tectia Secure File Transfer | 🟡 |
 | Batch processing / job execution validation | 🟡 |
 
@@ -45,6 +47,7 @@ Only keep skills you can discuss confidently in an interview. These are pulled f
 | Funds Transfer Pricing (FTP) | ✅ |
 | Treasury / Deposits / Cards / OTC / CTI | ✅ |
 | Financial / profitability / liquidity reporting | ✅ |
+| Downstream systems — Olympus, Intellect, Full Suite | ✅ |
 
 > The ratings above are a starting guess from your resume — adjust them to the truth. Keep only ✅/🟡 on the resume.
 
@@ -52,7 +55,7 @@ Only keep skills you can discuss confidently in an interview. These are pulled f
 
 ## 🎯 Target certifications (NOT yet earned — don't list as current)
 Your draft marked these as "recommended to add." Pick 1–2 to actually pursue; they boost this profile:
-- ISTQB Certified Tester (most relevant for QA)
+- Business Analysis cert (e.g. IIBA ECBA/CCBA) — most relevant for a Business Analyst
 - Oracle SQL Certification
 - Snowflake SnowPro Core
 - Microsoft Azure Fundamentals (AZ-900)
