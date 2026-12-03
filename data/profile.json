@@ -1,6 +1,5 @@
 {
   "_instructions": "Single source of truth, built from Sudha's own resume draft. [BRACKETS] = please confirm/replace. Do not list the 'recommended' certifications as earned until she actually has them.",
-
   "name": "Sudha Rayarao",
   "headline": "Business Analyst · Data Warehouse · Banking & Financial Systems",
   "recruiter_headline": "Business Analyst | Data Warehouse | Oracle SQL | Financial Services | Banking & Treasury Systems | UAT | Data Validation | Requirements & Stakeholder Management",
@@ -10,23 +9,90 @@
   "email_note": "sudha.rayarao@infosys.com is her Infosys work address - do NOT use it on a public resume or for applications. Personal email above is used instead.",
   "linkedin": "linkedin.com/in/sudharayarao",
   "work_authorization": "[confirm - e.g. H-1B / GC / Citizen]",
-
   "summary": "Business Analyst with 10+ years of experience across Data Warehouse, Financial Systems and Banking Domain applications. Expertise in Oracle SQL, Hive, Hadoop and Unix/Linux environments, with large-scale data validation across enterprise data platforms. Experienced in querying and analyzing large-scale enterprise datasets using SQL and Apache Impala in Hadoop ecosystems via Hue. Proven track record in requirements analysis, UAT, release management, production support and global rollout across EMEA, APAC and NAM regions. Skilled in JIRA, Confluence, Autosys, Tectia, Hadoop, Hive/Hue, advanced Excel analysis and data reconciliation for complex financial and treasury systems, with strong communication across business and management teams.",
-
-  "target_roles": ["Business Analyst", "Senior Business Analyst", "Data / Systems Analyst", "Financial Data Analyst"],
-
+  "target_roles": [
+    "Business Analyst",
+    "Senior Business Analyst",
+    "Data / Systems Analyst",
+    "Financial Data Analyst"
+  ],
   "skills": {
-    "data_and_analysis": ["Requirements Analysis", "Data Warehouse Testing", "Data Validation", "Data Reconciliation", "Source-to-Target Validation", "Data Lineage Validation", "UAT", "SIT", "Regression Testing", "Functional Testing", "Production Validation"],
-    "databases_big_data": ["Oracle SQL", "Oracle Database", "Hive / HQL", "Hadoop", "Distributed Data Processing", "Data Lake Validation"],
-    "platforms_scheduling": ["Unix / Linux", "Shell / Bash Scripting", "Autosys (job scheduling)", "File Transfer Monitoring", "Job Execution Validation", "Batch Processing"],
-    "data_transfer": ["Tectia Secure File Transfer", "Financial Feed Validation"],
-    "tools": ["JIRA", "Confluence", "Microsoft Excel (Pivot Tables, VLOOKUP/XLOOKUP, conditional formulas)"],
-    "methodologies": ["Agile Scrum", "UAT Management", "Defect Lifecycle Management"],
-    "banking_domain": ["Citi Funds Transfer Pricing (FTP)", "Treasury Products", "Deposits", "Cards", "CTI Portfolios", "OTC Products", "Balance Sheet Management", "Profitability Reporting", "FRS BU", "Treasury Firm Accounts", "Treasury GOC", "Downstream / Outbound Feed Validation"],
-    "downstream_systems": ["Olympus", "Intellect", "Full Suite"],
-    "leadership": ["Business & Management Team Communication", "Stakeholder Management", "Go-Live Coordination", "Release Readiness", "Cross-Functional Collaboration"]
+    "data_and_analysis": [
+      "Requirements Analysis",
+      "Data Warehousing",
+      "Data Analysis",
+      "Data Warehouse Testing",
+      "Data Validation",
+      "Data Reconciliation",
+      "Source-to-Target Validation",
+      "Data Lineage Validation",
+      "UAT",
+      "SIT",
+      "Regression Testing",
+      "Functional Testing",
+      "Production Validation"
+    ],
+    "databases_big_data": [
+      "SQL",
+      "Oracle SQL",
+      "Oracle Database",
+      "Apache Impala",
+      "Hive / HQL",
+      "Apache Hadoop",
+      "Hue",
+      "Big Data",
+      "Distributed Data Processing",
+      "Data Lake Validation"
+    ],
+    "platforms_scheduling": [
+      "Unix / Linux",
+      "Shell / Bash Scripting",
+      "Autosys (job scheduling)",
+      "File Transfer Monitoring",
+      "Job Execution Validation",
+      "Batch Processing"
+    ],
+    "data_transfer": [
+      "Tectia Secure File Transfer",
+      "Financial Feed Validation"
+    ],
+    "tools": [
+      "JIRA",
+      "Confluence",
+      "Microsoft Excel (Pivot Tables, VLOOKUP/XLOOKUP, conditional formulas)"
+    ],
+    "methodologies": [
+      "Agile Scrum",
+      "UAT Management",
+      "Defect Lifecycle Management"
+    ],
+    "banking_domain": [
+      "Citi Funds Transfer Pricing (FTP)",
+      "Treasury Products",
+      "Deposits",
+      "Cards",
+      "CTI Portfolios",
+      "OTC Products",
+      "Balance Sheet Management",
+      "Profitability Reporting",
+      "FRS BU",
+      "Treasury Firm Accounts",
+      "Treasury GOC",
+      "Downstream / Outbound Feed Validation"
+    ],
+    "downstream_systems": [
+      "Olympus",
+      "Intellect",
+      "Full Suite"
+    ],
+    "leadership": [
+      "Business & Management Team Communication",
+      "Stakeholder Management",
+      "Go-Live Coordination",
+      "Release Readiness",
+      "Cross-Functional Collaboration"
+    ]
   },
-
   "experience": [
     {
       "company": "Infosys Limited",
@@ -55,7 +121,9 @@
       "location": "Lee's Summit, MO",
       "start": "Jul 2019",
       "end": "Feb 2020",
-      "bullets": ["[Add 1-2 lines: role, technologies and outcome.]"]
+      "bullets": [
+        "[Add 1-2 lines: role, technologies and outcome.]"
+      ]
     },
     {
       "company": "Satven",
@@ -63,10 +131,11 @@
       "location": "Hyderabad, India",
       "start": "May 2008",
       "end": "Dec 2011",
-      "bullets": ["[Add 1-2 lines: early-career role, technologies and responsibilities.]"]
+      "bullets": [
+        "[Add 1-2 lines: early-career role, technologies and responsibilities.]"
+      ]
     }
   ],
-
   "selected_projects": [
     {
       "name": "Financial Data Platform Modernization",
@@ -90,12 +159,21 @@
       ]
     }
   ],
-
   "education": [
-    {"degree": "Bachelor's Degree", "institution": "JNTU Hyderabad", "location": "Hyderabad, India", "year": "[Year]"}
+    {
+      "degree": "Bachelor's Degree",
+      "institution": "JNTU Hyderabad",
+      "location": "Hyderabad, India",
+      "year": "[Year]"
+    }
   ],
-
   "certifications_earned": [],
-  "certifications_target": ["ISTQB Certified Tester", "Oracle SQL Certification", "Microsoft Azure Fundamentals (AZ-900)", "Snowflake SnowPro Core", "Certified Scrum Master (CSM)"],
+  "certifications_target": [
+    "ISTQB Certified Tester",
+    "Oracle SQL Certification",
+    "Microsoft Azure Fundamentals (AZ-900)",
+    "Snowflake SnowPro Core",
+    "Certified Scrum Master (CSM)"
+  ],
   "_certifications_note": "The target list came from Sudha's draft as 'Recommended to Add' - she has not earned these yet, so they are NOT on the resume. Move any she actually holds into certifications_earned."
 }

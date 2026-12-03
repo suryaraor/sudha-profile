@@ -21,7 +21,10 @@ Only keep skills you can discuss confidently in an interview. These are pulled f
 |---|---|
 | Oracle SQL | ✅ |
 | Hive / HQL | ✅ |
-| Hadoop | 🟡 |
+| Apache Hadoop | ✅ |
+| Apache Impala (via Hue) | ✅ |
+| Big Data | ✅ |
+| Data Analysis | ✅ |
 | Data Lake Validation | 🟡 |
 
 ## Platforms, Scripting & Transfer

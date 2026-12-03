@@ -28,7 +28,8 @@ and management teams.
 I'm now exploring [Business Analyst / Senior BA / Data Analyst] roles in [banking / fintech / data].
 [How to reach you — sudha.rayarao@gmail.com.]
 
-Skills: Requirements Analysis • Data Warehouse • Oracle SQL • Hive/HQL • Hadoop • Data Reconciliation
+Skills: Data Analysis • Data Warehousing • Requirements Analysis • SQL • Oracle SQL • Apache Impala • Hive/HQL •
+Apache Hadoop • Hue • Big Data • Data Reconciliation
 • UAT • Autosys • Tectia • Unix/Linux • JIRA • Confluence • Agile Scrum • Treasury & FTP domain
 ```
 
