@@ -20,6 +20,10 @@ Autosys; and provide production support for profitability, liquidity and risk re
 global rollout across EMEA, APAC and NAM regions with zero critical issues during stabilization, working
 closely with downstream teams such as Olympus, Intellect and Full Suite.
 
+Skilled in JIRA, Confluence, Autosys, Tectia, Hadoop, Hive/Hue, advanced Excel analysis and data
+reconciliation for complex financial and treasury systems, with strong communication across business
+and management teams.
+
 I'm now exploring [Business Analyst / Senior BA / Data Analyst] roles in [banking / fintech / data].
 [How to reach you — sudha.rayarao@gmail.com.]
 
