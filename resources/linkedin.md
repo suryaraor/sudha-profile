@@ -1,41 +1,49 @@
 # LinkedIn Kit — Sudha Rayarao
 
-> Rewrite everything in your own voice. These are starting points, not final copy.
+Profile URL: **linkedin.com/in/sudharayarao**
 
-## Headline (220 characters max)
-Pick one and edit:
-- `Managed File Transfer Engineer | Secure File Transfer & Production Support | Ex-Citi (via Infosys)`
-- `Systems Integration & Production Support Specialist | Financial Services | SFTP/MFT`
-- `[Your target title] | [Top 2–3 skills] | [Domain, e.g. Banking / Fintech]`
-
-## About section (first 2 lines matter most — they show before "see more")
+## Headline (from your resume — ready to use)
 ```
-I keep business-critical data moving — securely and on time. For the past [X] years at Infosys,
-I supported the CitiFTP managed file-transfer platform for a major bank, where downtime isn't an option.
+Senior QA Analyst | Data Warehouse Testing | ETL Testing | Oracle SQL | Financial Services | Banking & Treasury Systems | UAT | Data Validation | Production Support
+```
 
-[2–3 sentences: what you specialize in, the kind of problems you solve, and the environments you've worked in
-— regulated financial services, global delivery teams, 24x7 production support.]
+## About section (edit the [brackets], then paste)
+```
+Senior QA Analyst with 10+ years of experience in data warehouse testing, ETL validation and
+financial systems. I make sure business-critical financial data is accurate, reconciled and
+production-ready — most recently on Citi's Funds Transfer Pricing (FTP) platform through Infosys.
 
-[1–2 sentences: what you're looking for next and how to reach you.]
+What I do: source-to-target validation and SQL/HQL reconciliation across Oracle, Hive and Hadoop;
+UAT with business stakeholders; defect lifecycle management in JIRA; and production support for
+profitability, liquidity and risk reporting across global treasury and banking programs. I've
+supported go-lives across Canada, Germany, Ireland, LATAM, Singapore and Hong Kong with zero
+critical issues during stabilization.
 
-Skills: [list 8–12 real skills]
+I'm now exploring [Senior QA Analyst / Data QA Lead / ETL Test Lead] roles in [banking / fintech /
+data]. [How to reach you — personal email.]
+
+Skills: ETL Testing • Data Warehouse Testing • Oracle SQL • Hive/HQL • Hadoop • Data Reconciliation
+• UAT • Tectia • Unix/Linux • JIRA • Confluence • Agile Scrum • Treasury & FTP domain
 ```
 
 ## Profile checklist
-- [ ] Professional photo (head and shoulders, plain background)
-- [ ] Banner image (simple, on-brand — can be a subtle abstract)
-- [ ] Headline filled in
-- [ ] About section filled in
-- [ ] Experience entries match your resume (same dates, titles)
-- [ ] Location set to Kansas City, MO
-- [ ] "Open to work" turned on (recruiters-only is fine if you're still employed)
-- [ ] Skills section populated and top 3 pinned
-- [ ] Custom URL set (linkedin.com/in/your-name)
-- [ ] Ask 2–3 colleagues for recommendations
+- [ ] Professional photo
+- [ ] Banner image
+- [ ] Headline (above)
+- [ ] About section (above)
+- [ ] Experience matches resume — Infosys (Citi FTP), Skill Voice, Satven, same dates
+- [ ] Location: Kansas City, MO
+- [ ] "Open to work" turned on (recruiters-only is fine while employed)
+- [ ] Top 3 skills pinned: ETL Testing, Oracle SQL, Data Warehouse Testing
+- [ ] Custom URL confirmed: linkedin.com/in/sudharayarao
+- [ ] 2–3 recommendations requested
+
+## Target roles
+Senior QA Analyst · Senior Data QA Lead · ETL Test Lead · Data QA Engineer · Financial Data Analyst
 
 ## Networking message template
 ```
-Hi [Name] — I'm exploring [type of] roles in [area]. I spent several years supporting
-secure file-transfer systems for a large bank and I'm looking for my next step.
-If you know of anything or can point me to the right person, I'd really appreciate it. Thank you!
+Hi [Name] — I'm a Senior QA Analyst in financial-data / ETL testing (10+ yrs, most recently on
+Citi's FTP platform) exploring my next role in [area]. If you know of anything or can point me to
+the right person, I'd really appreciate it. Thank you!
 ```

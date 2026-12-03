@@ -1,71 +1,100 @@
 {
-  "_instructions": "This is the single source of truth for Sudha's toolkit. Anything in [BRACKETS] is a placeholder you should replace with real information. Do NOT invent metrics - use real numbers you can defend in an interview. After editing, update the matching text in resume.html, resume-onepage.html and cover-letter.html (or ask Claude to regenerate them from this file).",
+  "_instructions": "Single source of truth, built from Sudha's own resume draft. [BRACKETS] = please confirm/replace. Do not list the 'recommended' certifications as earned until she actually has them.",
 
   "name": "Sudha Rayarao",
-  "headline": "[Target title, e.g. Managed File Transfer Engineer / Systems Integration Engineer]",
+  "headline": "Senior QA Analyst · Data Warehouse Testing · Financial Systems",
+  "recruiter_headline": "Senior QA Analyst | Data Warehouse Testing | ETL Testing | Oracle SQL | Financial Services | Banking & Treasury Systems | UAT | Data Validation | Production Support",
   "location": "Kansas City, MO, USA",
   "phone": "(747) 400-9177",
   "email_personal": "[your-personal-email@gmail.com]",
-  "email_note": "sudha.rayarao@infosys.com is her current Infosys work address. Do NOT use it on a public resume or for job applications - use a personal email.",
-  "linkedin": "[linkedin.com/in/your-handle]",
-  "work_authorization": "[e.g. H-1B / GC / US Citizen - confirm before applying]",
+  "email_note": "sudha.rayarao@infosys.com is her Infosys work address - do NOT use it on a public resume or for applications.",
+  "linkedin": "linkedin.com/in/sudharayarao",
+  "work_authorization": "[confirm - e.g. H-1B / GC / Citizen]",
 
-  "summary": "[2-3 sentence professional summary. Example scaffold to rewrite in your own words: Infosys technology professional with [X]+ years of experience delivering enterprise systems for a major financial-services client. Specialized in secure file-transfer operations, production support and systems integration. Known for reliability on business-critical pipelines and close collaboration with global teams.]",
+  "summary": "Senior QA Analyst with 10+ years of experience in Data Warehouse Testing, ETL Validation, Financial Systems and Banking Domain applications. Expertise in Oracle SQL, Hive, Hadoop and Unix/Linux environments, with large-scale data validation across enterprise data platforms. Proven track record in UAT, release management, production support and global go-live initiatives. Skilled in JIRA, Confluence, Tectia, advanced Excel analysis and data reconciliation for complex financial and treasury systems.",
+
+  "target_roles": ["Senior QA Analyst", "Senior Data QA Lead", "ETL Test Lead", "Data QA Engineer", "Financial Data Analyst"],
 
   "skills": {
-    "_note": "Replace with the tools you actually used. CitiFTP suggests a Managed File Transfer domain - fill in the real products.",
-    "core": ["[Managed File Transfer - e.g. IBM Sterling / Connect:Direct / Axway / GoAnywhere]", "[SFTP / FTPS / PGP encryption]", "Production & Application Support", "Incident & Problem Management"],
-    "technical": ["[Scripting - Shell / Python / Perl]", "[Scheduling - Autosys / Control-M]", "[OS - Linux / Unix / Windows Server]", "[Databases - Oracle / SQL]", "[Monitoring / ticketing - ServiceNow / Jira]"],
-    "ways_of_working": ["Agile / Scrum", "ITIL-based support", "Global delivery", "Documentation & runbooks"]
+    "data_and_testing": ["ETL Testing", "Data Warehouse Testing", "Data Validation", "Data Reconciliation", "Source-to-Target Validation", "Data Lineage Validation", "UAT", "SIT", "Regression Testing", "Functional Testing", "Production Validation"],
+    "databases_big_data": ["Oracle SQL", "Oracle Database", "Hive / HQL", "Hadoop", "Distributed Data Processing", "Data Lake Validation"],
+    "platforms_scripting": ["Unix / Linux", "Shell / Bash Scripting", "File Transfer Monitoring", "Job Execution Validation", "Batch Processing"],
+    "data_transfer": ["Tectia Secure File Transfer", "Financial Feed Validation"],
+    "tools": ["JIRA", "Confluence", "Microsoft Excel (Pivot Tables, VLOOKUP/XLOOKUP, conditional formulas)"],
+    "methodologies": ["Agile Scrum", "UAT Management", "Defect Lifecycle Management"],
+    "banking_domain": ["Citi Funds Transfer Pricing (FTP)", "Treasury Products", "Deposits", "Cards", "CTI Portfolios", "OTC Products", "Balance Sheet Management", "Profitability Reporting", "FRS BU", "Treasury Firm Accounts", "Treasury GOC", "Downstream / Outbound Feed Validation"],
+    "leadership": ["Stakeholder Management", "Go-Live Coordination", "Release Readiness", "Cross-Functional Collaboration", "Business Communication"]
   },
 
   "experience": [
     {
       "company": "Infosys Limited",
-      "title": "[Your title - e.g. Technology Analyst / Senior Systems Engineer]",
-      "client": "Citi (CitiFTP program)",
+      "title": "Senior QA Analyst / Tester",
+      "client": "Citi - Funds Transfer Pricing (FTP) program",
       "location": "Richardson, TX (office of record) / Remote - Kansas City, MO",
       "start": "Oct 2021",
       "end": "Present",
+      "intro": "Supported data warehouse and ETL testing for Citi's Funds Transfer Pricing (FTP) platform across banking and treasury products - performing source-to-target validation, SQL-based data reconciliation, UAT and production support to ensure accurate profitability, liquidity and risk reporting across global financial portfolios.",
       "bullets": [
-        "[Supported and operated the CitiFTP managed file-transfer platform for the Citi account, ensuring secure, reliable movement of business-critical files across internal and external partners.]",
-        "[Owned production support for file-transfer jobs: monitored, triaged and resolved incidents, meeting client SLAs.]",
-        "[Add a real accomplishment with a number: e.g. onboarded N new partners / automated X manual steps / reduced failed transfers by Y%.]",
-        "[Collaborated with global teams and the client to deliver enhancements and maintain compliance in a regulated banking environment.]"
+        "Led testing activities for enterprise-scale financial data warehouse initiatives supporting Treasury, Deposits, Cards, OTC, CTI and Portfolio Management domains.",
+        "Executed end-to-end validation of RAW, PRE, MERGE and FINAL data layers across complex ETL pipelines.",
+        "Developed and executed SQL-based data validation strategies, improving defect detection and data quality.",
+        "Executed source-to-target data reconciliation across Oracle, Hive and Hadoop platforms using SQL and HQL queries.",
+        "Supported multiple successful global go-lives across Canada, Germany, Ireland, LATAM, Singapore and Hong Kong programs with zero critical issues during stabilization.",
+        "Conducted Pre-UAT and UAT testing with business stakeholders for FRS BU, Treasury Firm Accounts, Treasury GOC processing, maintenance uploads, outbound configurations and downstream feed integrations - ensuring production readiness.",
+        "Performed validation of outbound files, batch processes and data transmissions using Tectia and Unix/Linux environments.",
+        "Partnered with developers, business analysts, data engineers and production-support teams to resolve critical defects and reduce release risk.",
+        "Created test cases, executed functional and regression testing, documented defects and tracked resolution through JIRA; maintained testing artifacts in Confluence.",
+        "Analyzed and documented data models, table structures, business rules, metadata and data lineage for enterprise data-governance initiatives."
       ]
     },
     {
       "company": "Skill Voice",
-      "title": "[Your title]",
+      "title": "[QA Analyst / Tester - confirm]",
       "location": "Lee's Summit, MO",
       "start": "Jul 2019",
       "end": "Feb 2020",
-      "bullets": [
-        "[What you did here - role, technologies, outcome.]"
-      ]
+      "bullets": ["[Add 1-2 lines: role, technologies and outcome.]"]
     },
     {
       "company": "Satven",
-      "title": "[Your title]",
+      "title": "[QA / Software Engineer - confirm]",
       "location": "Hyderabad, India",
       "start": "May 2008",
       "end": "Dec 2011",
+      "bullets": ["[Add 1-2 lines: early-career role, technologies and responsibilities.]"]
+    }
+  ],
+
+  "selected_projects": [
+    {
+      "name": "Financial Data Platform Modernization",
       "bullets": [
-        "[What you did here - role, technologies, outcome.]"
+        "Validated financial feeds and data-migration activities across multiple business units.",
+        "Performed source-to-target validation for account, contract, balance and portfolio data."
+      ]
+    },
+    {
+      "name": "Global Go-Live Support",
+      "bullets": [
+        "Participated in deployment validation and post-production support activities.",
+        "Supported multiple regional go-lives with zero critical issues reported during stabilization periods."
+      ]
+    },
+    {
+      "name": "Data Governance Initiative",
+      "bullets": [
+        "Created and maintained technical documentation for data-warehouse assets.",
+        "Documented table definitions, business metadata and data lineage for enterprise reporting solutions."
       ]
     }
   ],
 
   "education": [
-    {
-      "degree": "[Degree, e.g. B.Tech / B.E. / B.Sc in ...]",
-      "institution": "[University]",
-      "location": "[City, Country]",
-      "year": "[Year]"
-    }
+    {"degree": "Bachelor's Degree", "institution": "JNTU Hyderabad", "location": "Hyderabad, India", "year": "[Year]"}
   ],
 
-  "certifications": [
-    "[Any certifications - e.g. ITIL Foundation, cloud certs, Infosys internal certs]"
-  ]
+  "certifications_earned": [],
+  "certifications_target": ["ISTQB Certified Tester", "Oracle SQL Certification", "Microsoft Azure Fundamentals (AZ-900)", "Snowflake SnowPro Core", "Certified Scrum Master (CSM)"],
+  "_certifications_note": "The target list came from Sudha's draft as 'Recommended to Add' - she has not earned these yet, so they are NOT on the resume. Move any she actually holds into certifications_earned."
 }
