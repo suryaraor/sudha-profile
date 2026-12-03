@@ -15,3 +15,6 @@ uploads/
 
 # Raw imports (may contain work-machine screenshots) - never commit
 data/import/
+
+# Private project notes compiled from employer material - never commit
+projects/*/private/

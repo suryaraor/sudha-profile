@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CitiFTP: Funds Transfer Pricing Platform | Sudha Rayarao</title>
+<meta name="description" content="Case study: Sudha Rayarao's work as Business Analyst on CitiFTP, a centralized funds transfer pricing platform. Covers the business problem, the big-data architecture, the daily processing pipeline, data validation, UAT and global rollouts.">
+<meta name="author" content="Sudha Rayarao">
+<link rel="shortcut icon" href="../../favicon.ico">
+<link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#28a6cc; --accent-dark:#1e7f9c; --ink:#2b3036; --muted:#5f6b77;
+    --line:#dfe6ec; --soft:#f3f8fb; --card:#ffffff; --bg:#eef2f5;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:16px}
+  a{color:var(--accent-dark)}
+  header.hero{background:linear-gradient(135deg,#1e7f9c,#28a6cc);color:#fff;padding:28px 20px 40px}
+  .wrap{max-width:980px;margin:0 auto}
+  .crumbs{font-size:14px;opacity:.9}
+  .crumbs a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5)}
+  header h1{font-size:38px;font-weight:700;margin:18px 0 6px;letter-spacing:.3px}
+  header .sub{font-size:19px;font-weight:300;margin:0 0 18px;max-width:760px}
+  .meta{display:flex;flex-wrap:wrap;gap:10px}
+  .meta span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:4px 12px;font-size:14px}
+  main{max-width:980px;margin:-22px auto 40px;padding:0 20px}
+  .card{background:var(--card);border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.08);padding:28px 32px;margin-bottom:22px}
+  h2{font-size:24px;margin:0 0 14px;color:var(--accent-dark);font-weight:500}
+  h3{font-size:18px;margin:22px 0 8px;font-weight:500}
+  p{margin:0 0 12px}
+  ul{margin:6px 0 12px;padding-left:22px}
+  li{margin-bottom:5px}
+  .toc{columns:2;column-gap:30px;padding-left:20px;margin:0}
+  .toc li{break-inside:avoid}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:6px}
+  .stat{background:var(--soft);border-left:4px solid var(--accent);padding:12px 14px;border-radius:4px}
+  .stat b{display:block;font-size:17px;color:var(--ink)}
+  .stat span{font-size:14px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;margin:10px 0 14px;font-size:15px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--soft);font-weight:500}
+  td.num{text-align:right;font-variant-numeric:tabular-nums}
+  .note{font-size:14px;color:var(--muted)}
+  .callout{background:var(--soft);border-left:4px solid var(--accent);padding:12px 16px;border-radius:4px;margin:14px 0}
+  /* pipeline diagram */
+  .flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;margin:16px 0 6px}
+  .step{flex:1 1 140px;min-width:130px;background:var(--soft);border:1px solid var(--line);border-top:4px solid var(--accent);
+        border-radius:4px;padding:10px 12px;position:relative;margin:0 18px 14px 0;font-size:14px}
+  .step:not(:last-child)::after{content:"";position:absolute;right:-15px;top:50%;margin-top:-7px;
+        border-left:10px solid var(--accent);border-top:7px solid transparent;border-bottom:7px solid transparent}
+  .step b{display:block;font-size:15px;margin-bottom:3px;color:var(--ink)}
+  .step .n{display:inline-block;background:var(--accent);color:#fff;border-radius:50%;width:22px;height:22px;
+        text-align:center;line-height:22px;font-size:12px;margin-bottom:4px}
+  /* architecture */
+  .arch{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:12px 0}
+  .tier{border:1px solid var(--line);border-radius:6px;padding:12px 14px;background:#fff}
+  .tier h4{margin:0 0 6px;font-size:15px;color:var(--accent-dark);font-weight:500}
+  .tier p{font-size:14px;margin:0;color:var(--muted)}
+  .tags span{display:inline-block;background:#eef6fa;border-radius:3px;padding:2px 9px;margin:0 5px 6px 0;font-size:14px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  footer{text-align:center;font-size:14px;color:var(--muted);padding:10px 20px 40px}
+  @media (max-width:700px){
+    header h1{font-size:30px} .card{padding:22px 18px} .toc{columns:1} .two{grid-template-columns:1fr}
+    .step{flex-basis:100%;margin-right:0} .step:not(:last-child)::after{right:50%;top:auto;bottom:-14px;margin:0 -7px 0 0;
+      border-left:7px solid transparent;border-right:7px solid transparent;border-top:10px solid var(--accent);border-bottom:0}
+  }
+  @media print{header.hero{background:#1e7f9c;-webkit-print-color-adjust:exact;print-color-adjust:exact} body{background:#fff} .card{box-shadow:none;border:1px solid var(--line)}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="crumbs"><a href="../../">Sudha Rayarao</a> &nbsp;/&nbsp; Projects &nbsp;/&nbsp; CitiFTP</div>
+    <h1>CitiFTP: Funds Transfer Pricing Platform</h1>
+    <p class="sub">A case study of my work as a Business Analyst on a global, centralized funds transfer pricing engine. It runs on a Hadoop/Spark big-data platform and prices every contract on a global bank's balance sheet, every day.</p>
+    <div class="meta">
+      <span>Role: Business Analyst (Infosys, client Citi)</span>
+      <span>Oct 2021 to present</span>
+      <span>Banking &middot; Treasury &middot; Data Warehouse</span>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="card">
+  <h2>At a glance</h2>
+  <div class="stats">
+    <div class="stat"><b>One global platform</b><span>replacing several legacy transfer-pricing processes and spreadsheet tools (EUCs)</span></div>
+    <div class="stat"><b>Hundreds of millions</b><span>of contract records processed every business day</span></div>
+    <div class="stat"><b>Every product, every region</b><span>deposits, loans, cards, mortgages, overdrafts and more, across EMEA, APAC, LATAM and NAM</span></div>
+    <div class="stat"><b>Three pricing components</b><span>interest rate, liquidity premium and liquidity cost allocation</span></div>
+  </div>
+  <h3>Contents</h3>
+  <ol class="toc">
+    <li><a href="#business">The business problem: what is FTP?</a></li>
+    <li><a href="#why">Why a central platform</a></li>
+    <li><a href="#role">My role</a></li>
+    <li><a href="#arch">Technical architecture</a></li>
+    <li><a href="#pipeline">The daily processing pipeline</a></li>
+    <li><a href="#design">Key design concepts</a></li>
+    <li><a href="#quality">Data quality and control reports</a></li>
+    <li><a href="#ui">Maintenance UI and maker-checker workflow</a></li>
+    <li><a href="#rollout">Global rollouts</a></li>
+    <li><a href="#improve">Process improvement: Python Excel Builder</a></li>
+    <li><a href="#outcomes">Outcomes</a></li>
+    <li><a href="#skills">Skills and tools used</a></li>
+  </ol>
+</section>
+
+<section class="card" id="business">
+  <h2>1. The business problem: what is funds transfer pricing?</h2>
+  <p>A bank earns money on the spread. On a <b>loan</b> it collects interest from the customer but has to fund that loan with money that costs something. On a <b>deposit</b> it pays the customer interest but can invest that money for a higher return. Each loan, deposit or card account is a <i>contract</i> (also called an <i>arrangement</i>).</p>
+  <p>Different business units bring in that money. Liability units gather deposits and asset units make loans. These units are good at serving customers, but they don't manage the bank's funding or its exposure to market rates. <b>Treasury</b> does that. Treasury pools the money from every business: it pays the deposit businesses for the funds they bring in and charges the lending businesses for the funds they use.</p>
+  <p><b>Funds transfer pricing (FTP)</b> is the internal pricing that makes this fair. For each contract, FTP works out a benchmark "transfer rate" that matches the contract's currency, tenor and repricing profile. The gap between the customer rate and the transfer rate is the business unit's margin. Treasury takes on the interest-rate and liquidity risk and earns or pays the rest. If FTP is wrong, the bank can't tell which products, branches or businesses are really profitable.</p>
+
+  <h3>A simple worked example (illustrative numbers)</h3>
+  <table>
+    <tr><th>Contract</th><th>Customer rate</th><th>Transfer rate</th><th>Business unit margin</th><th>Who carries the market risk</th></tr>
+    <tr><td>1-year term deposit, $1,000,000</td><td class="num">4.00% paid</td><td class="num">4.25% credited</td><td class="num">+0.25% &asymp; $2,500 / yr</td><td>Treasury</td></tr>
+    <tr><td>1-year loan, $1,000,000</td><td class="num">7.00% received</td><td class="num">4.40% charged</td><td class="num">+2.60% &asymp; $26,000 / yr</td><td>Treasury</td></tr>
+  </table>
+  <p class="note">Products like recurring deposits or amortizing loans are harder. The balance and remaining tenor change every month, so each slice of the balance needs its own transfer rate. That's why FTP runs daily at the contract level rather than as a monthly estimate.</p>
+
+  <h3>What gets priced</h3>
+  <ul>
+    <li><b>Interest-rate transfer pricing (ITP):</b> the benchmark rate for the contract's tenor and repricing, taken from published curves. This includes term and overnight methods.</li>
+    <li><b>Liquidity premium (LP):</b> the extra charge or credit for tying up or providing funding over a period of time.</li>
+    <li><b>Liquidity cost allocation:</b> spreading the bank's cost of holding liquidity buffers across the businesses that need them.</li>
+  </ul>
+  <p>The results are <b>tickets</b>: priced records with rates and revenue. These turn into <b>P&amp;L allocations</b> and journal entries that post to the general ledger, profitability, treasury and risk systems.</p>
+</section>
+
+<section class="card" id="why">
+  <h2>2. Why a central platform</h2>
+  <div class="two">
+    <div>
+      <h3>Before</h3>
+      <ul>
+        <li>Transfer pricing was spread across several legacy systems and manual spreadsheets.</li>
+        <li>Methods and rate sources varied by region and product.</li>
+        <li>Data came from many product processors and offline sources.</li>
+        <li>TP P&amp;L was reported at different levels of detail, so it was hard to trace back to the underlying balances.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>After</h3>
+      <ul>
+        <li><b>One system</b> for every business, product and legal entity.</li>
+        <li><b>One data source</b> per major product, in line with the bank's target architecture.</li>
+        <li><b>Daily, granular postings</b>, so balance sheet changes show up in FTP within a day or two.</li>
+        <li><b>One consistent method</b> that follows the bank's FTP policy, using published rate curves that stakeholders can review.</li>
+        <li>Fewer manual adjustments and spreadsheets, and less operational risk.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="card" id="role">
+  <h2>3. My role</h2>
+  <p>I work as the Business Analyst between the business (Treasury, business controllers and finance users) and the technology teams that build and run the platform. My focus is on making sure the data is correct and each release is ready for production.</p>
+  <ul>
+    <li><b>Requirements:</b> gather and analyze requirements for new products, countries and enhancements. I agree on scope with business and management teams and report status.</li>
+    <li><b>Data validation:</b> reconcile data from source to target through every layer (RAW &rarr; PRE &rarr; MERGE &rarr; FINAL) across Oracle, Hive and Hadoop, using SQL, HQL and Apache Impala in Hue.</li>
+    <li><b>Testing:</b> plan and run SIT, Pre-UAT and UAT with business users. This covers business-unit hierarchies, treasury firm accounts, treasury GOC processing and maintenance uploads. I also manage the defect lifecycle in JIRA.</li>
+    <li><b>Downstream integration:</b> work with ledger, treasury and risk teams on feed formats, outbound settings and checking downstream data.</li>
+    <li><b>Batch and file operations:</b> check that Autosys jobs, batch runs and outbound file transfers worked, in Unix/Linux and with secure file transfer tools.</li>
+    <li><b>Rollouts:</b> support country go-lives across EMEA, APAC, LATAM and NAM. This includes parallel runs in production, configuration reviews and stabilization.</li>
+    <li><b>Maintenance approvals:</b> review and approve business maintenance changes, such as portfolio assumptions and assignments, in the platform's maker-checker workflow.</li>
+    <li><b>Documentation:</b> record data models, table structures, business rules, metadata and data lineage in Confluence for data governance.</li>
+  </ul>
+</section>
+
+<section class="card" id="arch">
+  <h2>4. Technical architecture</h2>
+  <p>CitiFTP is a multi-tier application. A web front end lets the business maintain parameters, and a big-data back end does the heavy end-of-day processing.</p>
+  <div class="arch">
+    <div class="tier"><h4>Web UI</h4><p>Single sign-on front end where users maintain portfolios, assignments, assumptions and mappings. It also has a few built-in reports.</p></div>
+    <div class="tier"><h4>Middle tier</h4><p>Java web services running on the bank's enterprise container platform. This layer holds the UI business logic.</p></div>
+    <div class="tier"><h4>Oracle database</h4><p>Stores the user-maintained parameters and reference data (hierarchies, holidays, market rates), plus the data for UI reports.</p></div>
+    <div class="tier"><h4>SFTP landing zone</h4><p>Where upstream product and ledger feeds arrive before they are checked for compliance and picked up.</p></div>
+    <div class="tier"><h4>Big-data platform</h4><p>Hadoop/HDFS with Java Spark for every core process: model assignment, ticketing and allocations. Hive and Impala tables sit on top of the files for SQL access.</p></div>
+    <div class="tier"><h4>Orchestration</h4><p>Autosys jobs and schedules run the daily process from start to finish.</p></div>
+    <div class="tier"><h4>Reporting</h4><p>Tableau for summary reports, an inquiry framework for detailed extracts, and control reports for operations teams.</p></div>
+  </div>
+  <div class="callout">The UI/Oracle side and the big-data side are <b>separate</b>: neither can read the other directly. Data passes between them through scheduled Sqoop exports and imports (see <a href="#design">key design concepts</a>).</div>
+</section>
+
+<section class="card" id="pipeline">
+  <h2>5. The daily processing pipeline</h2>
+  <p>Contract feeds arrive every business day in <b>packages</b>. A package groups countries in nearby time zones, so each region can be processed once its data is in, without waiting for the whole world. Within each package the feeds are split by product. The platform processes each package from start to finish on its own.</p>
+
+  <div class="flow">
+    <div class="step"><span class="n">1</span><b>Ingest &amp; pre-process</b>Feeds land on SFTP, pass completeness and accuracy checks, and load into the raw layer.</div>
+    <div class="step"><span class="n">2</span><b>Holiday adjust &amp; merge</b>Balances are adjusted for country holidays. Daily feeds are merged with month-end anchor data, monthly balances and manually uploaded contracts.</div>
+    <div class="step"><span class="n">3</span><b>Filter &amp; enrich</b>Rows that are out of scope are removed by configuration. Missing attributes are filled in and known data-quality issues are fixed.</div>
+    <div class="step"><span class="n">4</span><b>Model &amp; portfolio assignment</b>Each contract goes into a model or portfolio for each pricing component and gets its treasury accounting code.</div>
+  </div>
+  <div class="flow">
+    <div class="step"><span class="n">5</span><b>Balance &amp; ticketing</b>Core and stable balances are calculated, then tickets are written with transfer rates from published curves (term, rollover, reverse and more).</div>
+    <div class="step"><span class="n">6</span><b>P&amp;L allocation</b>Ticket P&amp;L is split into business-side and treasury-side records. Aggregate P&amp;L is spread back to contracts pro rata.</div>
+    <div class="step"><span class="n">7</span><b>Ledger &amp; downstream feeds</b>Journal header and detail files go to the strategic ledger. Treasury and risk systems get ticket and balance feeds.</div>
+    <div class="step"><span class="n">8</span><b>Reporting &amp; control</b>Summary and detailed reports go out, along with control reports that operations teams check before sign-off.</div>
+  </div>
+  <p class="note">The pipeline also has an intraday path. Contracts booked during the day can get same-day transfer pricing tickets, and those tickets link to the end-of-day tickets for the same contracts.</p>
+
+  <h3>Model assignment in more detail</h3>
+  <p>Model assignment is the first and most important step. Contracts are grouped into models based on their business-unit, segment and geography hierarchies, account, legal entity, accounting code, currency and a few product attributes. Each model sets one pricing method. This means the business defines its rules once per model instead of once per contract, and the engine can process a very large book efficiently. There are separate assignments for interest-rate pricing, liquidity premium, liquidity units and treasury counterparty. After assignment, contracts are combined to remove duplicates and passed to the ticketing engines.</p>
+</section>
+
+<section class="card" id="design">
+  <h2>6. Key design concepts</h2>
+  <h3>Reference-data refresh (Sqoop in, Sqoop out)</h3>
+  <p>Each day starts with a <b>refresh reference data</b> job. It exports the user-maintained parameters from Oracle as flat files into HDFS so the Spark processes can read them. The core processing can't start until this job succeeds. When a package finishes, the results the UI needs are imported back into Oracle. Both jobs can be re-run, and each run clears what was loaded before.</p>
+  <h3>Effective dating</h3>
+  <p>Every maintenance change in the UI has an <b>effective date</b>. A change saved today with a later effective date stays in Oracle but isn't sent for processing until the platform's business date reaches it. This lets the business stage changes ahead of time and keeps each day's run reproducible.</p>
+  <h3>Write-once storage</h3>
+  <p>HDFS stores files, not tables you can update. You can't change one row. To correct anything, you re-run the process that created the file, and it rewrites the whole output. Hive and Impala tables on top of the files give analysts SQL access. This affects how we plan fixes, re-runs and validation.</p>
+  <h3>Month-end anchoring and manual contracts</h3>
+  <p>Some balances only arrive in month-end feeds, and some aren't covered by any system feed. Month-end data is processed into "anchor" files that are added to each daily run. Users can upload manual contracts through the UI, and these are re-processed daily until they are replaced. Together these give complete balance-sheet coverage.</p>
+</section>
+
+<section class="card" id="quality">
+  <h2>7. Data quality and control reports</h2>
+  <p>Operations teams use control reports to watch each day's run and catch problems before results reach the ledger. One of the first is a <b>pre-assignment balance report</b>. It is regenerated each time a product feed arrives in a package, so a problem can be caught early.</p>
+  <ul>
+    <li>Balances are summed by feed, business unit and legal entity, with the last several days shown side by side.</li>
+    <li>It shows the day-over-day change in amount and percentage, plus the share of balances assigned to live or contractual portfolios.</li>
+    <li>A rule flags any change that is both large in absolute terms and statistically unusual (outside a band of several standard deviations from recent history) as a <b>potential copy-over</b>. In that case the previous day's data may be reused while the source is fixed.</li>
+  </ul>
+  <p>As a BA I used these reports with my own SQL reconciliations in Hue/Impala and Oracle. I traced breaks back through the layers to the source feed, confirmed fixes and signed off releases.</p>
+</section>
+
+<section class="card" id="ui">
+  <h2>8. Maintenance UI and maker-checker workflow</h2>
+  <p>All business configuration goes through a controlled workflow in the CitiFTP UI. It covers portfolio definitions and assignments, model and treasury code mappings, rate and curve setup, filter rules, ticket adjustments and migrations, and manual contracts.</p>
+  <ul>
+    <li>Changes can be made on screen or uploaded in bulk from a template, with an effective date and optional supporting documents.</li>
+    <li>A <b>maker</b> submits each change. Depending on the module, a <b>checker</b> and one or two <b>approvers</b> have to sign off before it takes effect.</li>
+    <li>An inbox shows pending items by module, effective date, maker, assigned approver, country and status, so every change is auditable.</li>
+  </ul>
+</section>
+
+<section class="card" id="rollout">
+  <h2>9. Global rollouts</h2>
+  <p>Business units move to CitiFTP country by country, and their legacy transfer pricing is switched off as they go. I have supported go-lives across EMEA, APAC, LATAM and NAM, including Canada, Germany, Ireland, Singapore and Hong Kong, with no critical issues during stabilization. Each rollout follows a repeatable plan:</p>
+  <ul>
+    <li><b>Scope:</b> agree which business units, products and portfolio setups move over, and what stays out.</li>
+    <li><b>Configuration:</b> set up hierarchies, portfolios, mappings and filters, and review them offline before production.</li>
+    <li><b>Parallel run in production:</b> check balances and P&amp;L against the legacy process until they match within tolerance.</li>
+    <li><b>Downstream connectivity:</b> send a low-value test trade from start to finish before go-live.</li>
+    <li><b>Sign-off:</b> get go-live approval from asset-liability management, treasury and the controllers. The daily run then moves to the global operations teams, including on weekends and holidays.</li>
+  </ul>
+</section>
+
+<section class="card" id="improve">
+  <h2>10. Process improvement: Python Excel Builder</h2>
+  <p>Several reports were built by an "Excel Builder" framework that merged many CSV extracts into one formatted workbook. It depended on several infrastructure layers and support teams, so it was slow to change and hard to support:</p>
+  <ul>
+    <li>Fixing issues needed container ops, secrets management, Unix/NAS support and log-platform access.</li>
+    <li>Jobs waited indefinitely for every input file and could only run one at a time. A stuck job had to be killed by hand.</li>
+    <li>Each report needed separate scheduler jobs for preparing and running it, and performance dropped beyond about 200,000 rows.</li>
+  </ul>
+  <p>The replacement is a <b>standalone Python and Pandas tool</b>. It reads a configuration of reports, sheets and source files, merges the CSVs, applies formatting and writes the workbook. It has no external runtime dependencies, so the team can run and fix it themselves, and it handles much larger files.</p>
+</section>
+
+<section class="card" id="outcomes">
+  <h2>11. Outcomes</h2>
+  <ul>
+    <li>One governed platform for transfer pricing across businesses, products and legal entities, replacing several legacy systems and spreadsheets.</li>
+    <li>Daily, contract-level FTP that posts to the ledger, so businesses can see their real cost of funds and treasury P&amp;L is accounted for in the same place as the underlying balances.</li>
+    <li>Several regional go-lives delivered with no critical issues during stabilization.</li>
+    <li>Earlier defect detection and better data quality from systematic SQL reconciliation across every data layer.</li>
+    <li>Less operational risk thanks to effective-dated, maker-checker controlled configuration and daily control reports.</li>
+  </ul>
+</section>
+
+<section class="card" id="skills">
+  <h2>12. Skills and tools used</h2>
+  <div class="tags">
+    <span>Funds Transfer Pricing</span><span>Treasury &amp; Balance Sheet</span><span>Profitability / P&amp;L</span>
+    <span>Requirements Analysis</span><span>UAT / SIT</span><span>Data Reconciliation</span><span>Source-to-Target Validation</span>
+    <span>Data Lineage</span><span>SQL</span><span>Oracle</span><span>Hive / HQL</span><span>Apache Impala</span><span>Hue</span>
+    <span>Hadoop / HDFS</span><span>Spark</span><span>Sqoop</span><span>Autosys</span><span>Unix / Linux</span><span>Secure File Transfer</span>
+    <span>Tableau</span><span>Python / Pandas</span><span>JIRA</span><span>Confluence</span><span>Agile Scrum</span><span>Go-live Coordination</span>
+  </div>
+  <p class="note" style="margin-top:14px">This is a general description written for my portfolio. It doesn't include confidential client information such as internal system names, data, figures, code or screenshots, and the example numbers are made up.</p>
+</section>
+
+</main>
+
+<footer>
+  <a href="../../">&larr; Back to sudharayarao.dev</a> &nbsp;&middot;&nbsp; <a href="../../resume.html">Resume</a> &nbsp;&middot;&nbsp;
+  <a href="https://linkedin.com/in/sudharayarao" target="_blank" rel="noopener">LinkedIn</a>
+</footer>
+
+</body>
+</html>
