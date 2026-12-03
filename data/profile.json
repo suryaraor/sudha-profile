@@ -1,0 +1,71 @@
+{
+  "_instructions": "This is the single source of truth for Sudha's toolkit. Anything in [BRACKETS] is a placeholder you should replace with real information. Do NOT invent metrics - use real numbers you can defend in an interview. After editing, update the matching text in resume.html, resume-onepage.html and cover-letter.html (or ask Claude to regenerate them from this file).",
+
+  "name": "Sudha Rayarao",
+  "headline": "[Target title, e.g. Managed File Transfer Engineer / Systems Integration Engineer]",
+  "location": "Kansas City, MO, USA",
+  "phone": "(747) 400-9177",
+  "email_personal": "[your-personal-email@gmail.com]",
+  "email_note": "sudha.rayarao@infosys.com is her current Infosys work address. Do NOT use it on a public resume or for job applications - use a personal email.",
+  "linkedin": "[linkedin.com/in/your-handle]",
+  "work_authorization": "[e.g. H-1B / GC / US Citizen - confirm before applying]",
+
+  "summary": "[2-3 sentence professional summary. Example scaffold to rewrite in your own words: Infosys technology professional with [X]+ years of experience delivering enterprise systems for a major financial-services client. Specialized in secure file-transfer operations, production support and systems integration. Known for reliability on business-critical pipelines and close collaboration with global teams.]",
+
+  "skills": {
+    "_note": "Replace with the tools you actually used. CitiFTP suggests a Managed File Transfer domain - fill in the real products.",
+    "core": ["[Managed File Transfer - e.g. IBM Sterling / Connect:Direct / Axway / GoAnywhere]", "[SFTP / FTPS / PGP encryption]", "Production & Application Support", "Incident & Problem Management"],
+    "technical": ["[Scripting - Shell / Python / Perl]", "[Scheduling - Autosys / Control-M]", "[OS - Linux / Unix / Windows Server]", "[Databases - Oracle / SQL]", "[Monitoring / ticketing - ServiceNow / Jira]"],
+    "ways_of_working": ["Agile / Scrum", "ITIL-based support", "Global delivery", "Documentation & runbooks"]
+  },
+
+  "experience": [
+    {
+      "company": "Infosys Limited",
+      "title": "[Your title - e.g. Technology Analyst / Senior Systems Engineer]",
+      "client": "Citi (CitiFTP program)",
+      "location": "Richardson, TX (office of record) / Remote - Kansas City, MO",
+      "start": "Oct 2021",
+      "end": "Present",
+      "bullets": [
+        "[Supported and operated the CitiFTP managed file-transfer platform for the Citi account, ensuring secure, reliable movement of business-critical files across internal and external partners.]",
+        "[Owned production support for file-transfer jobs: monitored, triaged and resolved incidents, meeting client SLAs.]",
+        "[Add a real accomplishment with a number: e.g. onboarded N new partners / automated X manual steps / reduced failed transfers by Y%.]",
+        "[Collaborated with global teams and the client to deliver enhancements and maintain compliance in a regulated banking environment.]"
+      ]
+    },
+    {
+      "company": "Skill Voice",
+      "title": "[Your title]",
+      "location": "Lee's Summit, MO",
+      "start": "Jul 2019",
+      "end": "Feb 2020",
+      "bullets": [
+        "[What you did here - role, technologies, outcome.]"
+      ]
+    },
+    {
+      "company": "Satven",
+      "title": "[Your title]",
+      "location": "Hyderabad, India",
+      "start": "May 2008",
+      "end": "Dec 2011",
+      "bullets": [
+        "[What you did here - role, technologies, outcome.]"
+      ]
+    }
+  ],
+
+  "education": [
+    {
+      "degree": "[Degree, e.g. B.Tech / B.E. / B.Sc in ...]",
+      "institution": "[University]",
+      "location": "[City, Country]",
+      "year": "[Year]"
+    }
+  ],
+
+  "certifications": [
+    "[Any certifications - e.g. ITIL Foundation, cloud certs, Infosys internal certs]"
+  ]
+}

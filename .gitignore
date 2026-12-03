@@ -1,0 +1,14 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Generated PDFs (regenerate from HTML — don't commit personal PDFs by default)
+*.pdf
+
+# Never commit anything captured from a work machine
+screenshots/
+uploads/
+*.secret
