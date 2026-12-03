@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sudha Rayarao — Karat Interview Prep</title>
+<style>
+  :root{--accent:#1f3a5f;--accent2:#2f6db0;--ink:#1a1a1a;--muted:#5a6472;--bg:#eef1f5;--line:#dde3ec;--ok:#1d7a46;}
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:"Segoe UI",Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;}
+  .hero{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;padding:44px 24px 56px;text-align:center;}
+  .hero h1{margin:0;font-size:2.1rem;}
+  .hero p{margin:8px auto 0;max-width:720px;opacity:.92;}
+  .back{position:absolute;left:18px;top:14px;color:#fff;opacity:.85;text-decoration:none;font-size:.9rem;}
+  .wrap{max-width:900px;margin:-30px auto 48px;padding:0 18px;position:relative;}
+  nav.toc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;box-shadow:0 4px 18px rgba(20,40,80,.08);}
+  nav.toc b{color:var(--accent);}
+  nav.toc a{display:inline-block;margin:3px 10px 3px 0;color:var(--accent2);text-decoration:none;font-size:.92rem;}
+  section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin-top:18px;box-shadow:0 2px 10px rgba(20,40,80,.05);}
+  h2{margin:0 0 10px;color:var(--accent);font-size:1.3rem;}
+  h3{margin:18px 0 6px;color:var(--accent2);font-size:1.05rem;}
+  .src{font-size:.8rem;color:var(--muted);margin-top:-4px;}
+  ol.flow{counter-reset:s;list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;}
+  ol.flow li{counter-increment:s;background:#f4f8fd;border:1px solid #d5e3f3;border-radius:10px;padding:10px 12px;font-size:.92rem;}
+  ol.flow li::before{content:counter(s);display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent2);color:#fff;font-size:.8rem;font-weight:700;margin-right:6px;}
+  .grid5{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;}
+  .grid5 div{border-left:4px solid var(--accent2);background:#f7f9fc;padding:8px 10px;border-radius:6px;font-size:.9rem;}
+  .grid5 b{display:block;color:var(--accent);}
+  .script{background:#f2f8f3;border-left:4px solid var(--ok);padding:12px 16px;border-radius:6px;font-size:.97rem;}
+  .warn{background:#fff6d6;border:1px solid #e9d27a;border-radius:8px;padding:10px 14px;font-size:.9rem;color:#5a4a00;}
+  details{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:6px 0;background:#fbfcfe;}
+  details[open]{background:#fff;}
+  summary{cursor:pointer;font-weight:600;color:#23364f;}
+  details p,details ul{margin:8px 0 2px;font-size:.93rem;}
+  code,pre{font-family:Consolas,"Cascadia Mono",monospace;font-size:.86rem;}
+  code{background:#eef2f7;padding:1px 5px;border-radius:4px;}
+  pre{background:#14233a;color:#e7eef8;padding:12px 14px;border-radius:8px;overflow:auto;line-height:1.45;}
+  table{border-collapse:collapse;width:100%;font-size:.9rem;}
+  th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top;}
+  th{color:var(--accent);background:#f4f7fb;}
+  .check li{list-style:none;margin-left:-18px;}
+  .check li::before{content:"☐ ";color:var(--accent2);}
+  .files a{display:block;margin:4px 0;color:var(--accent2);}
+  .foot{text-align:center;color:var(--muted);font-size:.82rem;margin:26px 0 8px;}
+  @media print{.hero{padding:20px} details{break-inside:avoid} details>*:not(summary){display:block}}
+</style>
+</head>
+<body>
+<header class="hero" style="position:relative">
+  <a class="back" href="../index.html">← Toolkit</a>
+  <h1>Karat Interview Prep</h1>
+  <p>For Sudha: how the Karat interview works, what the interviewer scores, and practice built from your own work on Citi FTP. Plan on about one week.</p>
+</header>
+
+<div class="wrap">
+  <nav class="toc"><b>Jump to:</b>
+    <a href="#what">What Karat is</a><a href="#flow">How it runs</a><a href="#scored">What's scored</a>
+    <a href="#tips">5 tips</a><a href="#intro">Your intro</a><a href="#resume">Resume questions</a>
+    <a href="#sql">SQL</a><a href="#java">Java</a><a href="#spring">Spring Boot &amp; REST</a>
+    <a href="#coding">Coding round</a><a href="#plan">7-day plan</a><a href="#dayof">Day of</a><a href="#files">Practice files</a>
+  </nav>
+
+  <section id="what">
+    <h2>What Karat is</h2>
+    <p class="src">From the video "Karat Interview Explained" (Data With Hitesh, 4:45).</p>
+    <p>Karat is a company that runs the <b>first technical interview</b> on behalf of other companies. The interview is structured and standardized, and it is <b>built around the role you applied for</b>. A Java role is tested on Java, a SQL or PL/SQL role on SQL, a data-engineering role on data engineering, and so on.</p>
+    <p>The interviewer is not only checking whether your answer is right. They want to see <b>how you think, how you communicate and how you approach a problem</b>.</p>
+    <div class="warn"><b>Do this first:</b> reply to the invite or the recruiter and ask three things:
+      <ol style="margin:6px 0 0">
+        <li>Which technology is this for: SQL, Java, or both?</li>
+        <li>How long is it?</li>
+        <li>Can I choose my coding language?</li>
+      </ol>
+      Then prepare for that technology. The video says the format varies by company and role, so the instructions in your invite win over anything on this page.</div>
+  </section>
+
+  <section id="flow">
+    <h2>How a typical Karat interview runs</h2>
+    <ol class="flow">
+      <li><b>Short introduction.</b> You briefly cover your experience and the technologies you've used.</li>
+      <li><b>Technical discussion</b> about your resume and past projects.</li>
+      <li><b>Coding or problem solving.</b> One or more questions for your role, solved in a shared editor.</li>
+      <li><b>Follow-up questions</b> all the way through: "why this way?", "what if…?"</li>
+    </ol>
+    <p>The follow-up questions are normal. They don't mean you are doing badly. The interviewer uses them to see how you make decisions and reason about real-world problems.</p>
+  </section>
+
+  <section id="scored">
+    <h2>What the interviewer scores</h2>
+    <div class="grid5">
+      <div><b>Problem solving</b>Do you understand the problem before you start coding?</div>
+      <div><b>Technical knowledge</b>How well do you know the concepts for this role?</div>
+      <div><b>Communication</b>Can you explain your thinking clearly?</div>
+      <div><b>Coding approach</b>Is the code clean, structured and easy to read?</div>
+      <div><b>Debugging</b>When something breaks, how do you find and fix it?</div>
+    </div>
+    <p style="margin-top:10px">The video stresses this: <b>even if you don't finish, explaining your thinking clearly still leaves a good impression.</b> A half-finished solution that you explained well can beat a finished one written in silence.</p>
+  </section>
+
+  <section id="tips">
+    <h2>The video's 5 tips, and how to practise each one</h2>
+    <table>
+      <tr><th>Tip</th><th>What to actually do</th></tr>
+      <tr><td>1. Think out loud</td><td>Never go silent for more than about 20 seconds. Narrate: "I'm going to loop over the lines and keep a map from account to balance…"</td></tr>
+      <tr><td>2. Clarify before coding</td><td>Ask one or two questions first: "Can the input be empty?" "Can amounts be negative?" "Should ties be kept?" Interviewers welcome this.</td></tr>
+      <tr><td>3. If stuck, don't panic</td><td>Say what you've tried and what you'll try next: "The nested loop works but it's O(n²). I think a HashMap can bring it down…"</td></tr>
+      <tr><td>4. Stay calm and take hints</td><td>Interviewers often hint. When they do, say "Good idea" and use it. Taking a hint well counts in your favour.</td></tr>
+      <tr><td>5. Practise with a timer</td><td>Do every drill on a 20-minute timer. Managing your time counts as much as knowing the material.</td></tr>
+    </table>
+  </section>
+
+  <section id="intro">
+    <h2>Your 60-second introduction</h2>
+    <p>Say it out loud until it feels natural, not memorised. Change anything that isn't exactly how you'd put it.</p>
+    <div class="script">
+      "Hi, I'm Sudha. I've been working for about <b>five years</b> with Infosys, as a Business Analyst on <b>Citi's Funds Transfer Pricing platform</b>. FTP is a financial data warehouse that feeds profitability, liquidity and risk reporting.<br><br>
+      My day-to-day is very data-heavy. I write <b>SQL against Oracle</b>, and <b>Hive and Impala through Hue on Hadoop</b>, to do source-to-target reconciliation across the RAW, PRE, MERGE and FINAL layers. I also run UAT with the business, and I validate batch jobs in <b>Autosys</b> and file transfers on <b>Unix</b>.<br><br>
+      One thing I'm proud of is the global rollout across EMEA, APAC and North America. It covered countries like Canada, Germany, Singapore and Hong Kong, with zero critical issues during stabilization.<br><br>
+      I've also been building my skills in <b>Java, Spring Boot and REST APIs</b>, and I'm looking for a role where I can bring the data and the application side together."
+    </div>
+    <div class="warn" style="margin-top:10px"><b>Be honest about Java.</b> Your resume now lists Java, Spring Boot and REST APIs, so the interviewer may dig into them. Only describe work you have actually done. If you learned them through courses or your own projects, say so plainly ("I built a small REST service in Spring Boot that…"). Interviewers respect that. They don't respect claims that fall apart under a follow-up question. Build the small project in the <a href="#spring">Spring Boot section</a> this week so you have something real to talk about.</div>
+  </section>
+
+  <section id="resume">
+    <h2>Questions about your resume (practise answering these out loud)</h2>
+    <p>Answer each one in this shape: <b>Situation → what you did → the tool or technique → the result</b>. Tap a question for an outline.</p>
+    <details><summary>Walk me through a source-to-target reconciliation you did.</summary>
+      <ul><li><b>Counts first:</b> row counts and amount totals by key dimensions (business unit, product, date) on source and target.</li>
+      <li><b>Then row level:</b> a FULL OUTER JOIN on the business key, flagging rows missing in the target, extra in the target, or with different amounts (practice Q9).</li>
+      <li><b>Then the causes:</b> transformation rules, filters, data types and rounding, timing or cut-off, duplicates.</li>
+      <li><b>Finally:</b> log the defects in JIRA with the query and sample keys, retest once fixed, and document the result in Confluence.</li></ul></details>
+    <details><summary>What were the RAW, PRE, MERGE and FINAL layers, and what did you check in each?</summary>
+      <ul><li><b>RAW:</b> the data lands as-is. Check file arrival, record counts against the trailer or control totals, and the format.</li>
+      <li><b>PRE:</b> cleaned and typed. Check data types, nulls in mandatory fields, rejected-record handling.</li>
+      <li><b>MERGE:</b> sources joined and enriched. Check join completeness, duplicates, reference-data lookups.</li>
+      <li><b>FINAL:</b> what reporting uses. Check the business rules, aggregates, and the downstream feed layout.</li></ul>
+      <p>Adjust this to what your team actually did.</p></details>
+    <details><summary>Hive vs Impala: when would you use which?</summary>
+      <p>Both run SQL on data in Hadoop. <b>Hive</b> runs queries as batch jobs, so it is slower but handles very large transformations reliably. <b>Impala</b> keeps its own processes running in memory, so it is much faster for interactive queries and analysis, which is why you'd use it through Hue to explore data. Partitioning, for example by business date, makes both faster because a query only scans the partitions it needs.</p></details>
+    <details><summary>Tell me about a defect you found that others missed.</summary>
+      <p>Prepare one real story with numbers: how many rows were affected, what the dollar impact was, what the root cause was (for example a join on the wrong key, or rows duplicated by a retry), and how you proved it with SQL.</p></details>
+    <details><summary>How did the global rollout reach zero critical issues?</summary>
+      <p>Talk about the readiness checklist, parallel runs and reconciliation before go-live, cut-over coordination across time zones, hypercare monitoring of the Autosys jobs and feeds, and quick triage with the downstream teams.</p></details>
+    <details><summary>How do you handle a requirement that isn't clear, or a disagreement with a stakeholder?</summary>
+      <p>Clarify with examples and sample data, write down the agreed rule in Confluence, confirm it in writing, and escalate with options and their impact when needed. Keep a real example ready.</p></details>
+    <details><summary>An Autosys job failed overnight. What do you do?</summary>
+      <p>Check the job status and its dependencies, then read the logs on Unix (<code>grep</code> for errors, <code>tail</code> the log). Check whether the input file arrived (the Tectia transfer) and is complete. Fix or rerun following the runbook, tell the downstream teams, and reconcile the output once it finishes.</p></details>
+  </section>
+
+  <section id="sql">
+    <h2>SQL quick-fire concepts</h2>
+    <p>Practise writing the queries with <a href="practice/problems.md">practice/problems.md</a>. Every answer in <code>solutions.sql</code> has been run against the sample data.</p>
+    <details><summary>INNER vs LEFT vs FULL OUTER JOIN</summary><p><b>INNER</b> keeps only rows that match on both sides. <b>LEFT</b> keeps every row from the left table, with NULLs where nothing matches. <b>FULL OUTER</b> keeps everything from both sides, which is ideal for reconciliation. "Rows in A with no match in B" is <code>LEFT JOIN … WHERE b.key IS NULL</code>.</p></details>
+    <details><summary>WHERE vs HAVING</summary><p>WHERE filters rows <i>before</i> grouping. HAVING filters groups <i>after</i> GROUP BY, so it can use COUNT, SUM and other aggregates.</p></details>
+    <details><summary>ROW_NUMBER vs RANK vs DENSE_RANK</summary><p>For the values 100, 100, 90: ROW_NUMBER gives 1, 2, 3. RANK gives 1, 1, 3. DENSE_RANK gives 1, 1, 2. Use DENSE_RANK for "second-highest" questions and ROW_NUMBER to remove duplicates.</p></details>
+    <details><summary>How does NULL behave?</summary><p><code>NULL = NULL</code> is not true, so use <code>IS NULL</code>. <code>COUNT(*)</code> counts every row, while <code>COUNT(col)</code> skips NULLs. SUM and AVG ignore NULLs. Use <code>COALESCE(col, 0)</code> to substitute a value. <code>NOT IN</code> on a list that contains a NULL returns no rows, so prefer <code>NOT EXISTS</code>.</p></details>
+    <details><summary>UNION vs UNION ALL</summary><p>UNION removes duplicates, which costs a sort. UNION ALL keeps every row and is faster. Use UNION ALL unless you actually need the duplicates removed.</p></details>
+    <details><summary>DELETE vs TRUNCATE vs DROP</summary><p>DELETE removes rows, can have a WHERE clause, and can be rolled back. TRUNCATE removes every row quickly and is DDL (in Oracle it commits automatically). DROP removes the table itself.</p></details>
+    <details><summary>How would you speed up a slow query?</summary><p>Read the execution plan (<code>EXPLAIN PLAN</code> in Oracle). Index the columns used in joins and filters. Don't wrap an indexed column in a function inside WHERE. Select only the columns you need. Filter early. In Hive or Impala, filter on partition columns and keep table statistics current.</p></details>
+    <details><summary>CTE vs subquery vs correlated subquery</summary><p>A CTE (<code>WITH x AS (…)</code>) gives a step a name and makes the query easier to read. A correlated subquery refers to the outer row, so it can run once per row. It can often be rewritten as a join or a window function.</p></details>
+    <details><summary>PL/SQL basics (in case the role touches Oracle)</summary><p>A procedure does work; a function returns a value and can be used in SQL. A cursor walks through query results row by row; use <code>BULK COLLECT</code> and <code>FORALL</code> for large volumes. Handle errors in the <code>EXCEPTION</code> block (<code>NO_DATA_FOUND</code>, <code>TOO_MANY_ROWS</code>, <code>WHEN OTHERS</code>). A trigger fires automatically on INSERT, UPDATE or DELETE.</p></details>
+  </section>
+
+  <section id="java">
+    <h2>Java quick-fire concepts</h2>
+    <details><summary>The four pillars of OOP</summary><p><b>Encapsulation:</b> private fields behind methods. <b>Inheritance:</b> <code>extends</code>. <b>Polymorphism:</b> overriding (decided at runtime) and overloading (decided at compile time). <b>Abstraction:</b> interfaces and abstract classes.</p></details>
+    <details><summary><code>==</code> vs <code>.equals()</code></summary><p><code>==</code> compares references (whether two variables point to the same object). <code>equals</code> compares content. Always compare Strings with <code>equals</code>. If you override <code>equals</code>, override <code>hashCode</code> too.</p></details>
+    <details><summary>Why are Strings immutable? When should you use StringBuilder?</summary><p>Immutable Strings are safe to share, can be cached in the string pool, and are thread-safe. Building a String in a loop creates a new object every time, so use <code>StringBuilder</code> instead.</p></details>
+    <details><summary>How does HashMap work?</summary><p>It is an array of buckets. <code>hashCode()</code> picks the bucket and <code>equals()</code> finds the key inside it. get and put take O(1) on average. Since Java 8, a crowded bucket turns into a tree. It isn't thread-safe; use <code>ConcurrentHashMap</code> for that. A TreeMap keeps keys sorted (O(log n)). A LinkedHashMap keeps insertion order.</p></details>
+    <details><summary>ArrayList vs LinkedList, HashSet vs TreeSet</summary><p>ArrayList gives O(1) access by index and is the right default. LinkedList is cheap to insert at the ends but slow to access by index. HashSet is O(1) and unordered. TreeSet is sorted and O(log n).</p></details>
+    <details><summary>Checked vs unchecked exceptions</summary><p>Checked exceptions (such as <code>IOException</code>) must be caught or declared. Unchecked ones (<code>RuntimeException</code>, such as <code>NullPointerException</code> or <code>NumberFormatException</code>) don't have to be. Use try-with-resources for anything that needs closing.</p></details>
+    <details><summary>Interface vs abstract class</summary><p>A class can implement many interfaces, and interfaces can have <code>default</code> methods. An abstract class can hold state and constructors, but a class can extend only one.</p></details>
+    <details><summary>Streams and lambdas (Java 8+)</summary><pre>Map&lt;String, Long&gt; byProduct = accounts.stream()
+    .filter(a -&gt; a.balance() &gt; 0)
+    .collect(Collectors.groupingBy(Account::product, Collectors.counting()));</pre></details>
+    <details><summary>final vs finally vs finalize</summary><p><code>final</code> means a variable can't be reassigned, a method can't be overridden, or a class can't be extended. <code>finally</code> always runs after try/catch. <code>finalize</code> is deprecated, so don't use it.</p></details>
+    <details><summary>Threads in one breath</summary><p>Create threads with <code>ExecutorService</code> rather than raw Thread objects. <code>synchronized</code> or locks protect shared state. <code>volatile</code> makes changes visible to other threads but doesn't make an operation atomic. Use <code>AtomicInteger</code> for counters.</p></details>
+  </section>
+
+  <section id="spring">
+    <h2>Spring Boot &amp; REST APIs</h2>
+    <details><summary>What does Spring Boot add on top of Spring?</summary><p>Auto-configuration, "starter" dependencies, an embedded server (Tomcat) so the app runs as a single jar, settings in <code>application.properties</code>, and Actuator for health checks.</p></details>
+    <details><summary>What is dependency injection? What does @Autowired do?</summary><p>Spring creates the objects (beans) and passes each one what it needs, so classes don't create their own dependencies. Constructor injection is preferred. <code>@Service</code>, <code>@Repository</code> and <code>@Component</code> register beans.</p></details>
+    <details><summary>REST basics: HTTP methods and status codes</summary>
+      <table><tr><th>Method</th><th>Use</th><th>Idempotent?</th></tr>
+      <tr><td>GET</td><td>read</td><td>yes</td></tr><tr><td>POST</td><td>create</td><td>no</td></tr>
+      <tr><td>PUT</td><td>replace</td><td>yes</td></tr><tr><td>PATCH</td><td>partial update</td><td>not always</td></tr><tr><td>DELETE</td><td>remove</td><td>yes</td></tr></table>
+      <p>200 OK · 201 Created · 204 No Content · 400 Bad Request · 401 Unauthorized · 403 Forbidden · 404 Not Found · 409 Conflict · 500 Server Error</p></details>
+    <details><summary>@PathVariable vs @RequestParam vs @RequestBody</summary><p><code>/accounts/{id}</code> is a path variable that identifies the resource. <code>?product=CARD</code> is a request parameter, used to filter. The JSON body is the request body, used to create or update.</p></details>
+    <details><summary>How do you handle errors in a REST API?</summary><p>Throw a specific exception, such as <code>AccountNotFoundException</code>. Then map it to a status code in one place with <code>@RestControllerAdvice</code> and <code>@ExceptionHandler</code>, returning a clear JSON error.</p></details>
+    <h3>Build this small project this week (about 2 hours) so you have something real to discuss</h3>
+    <p>Create it at <a href="https://start.spring.io">start.spring.io</a> with the Spring Web, Spring Data JPA and H2 dependencies. Then add:</p>
+    <pre>@RestController
+@RequestMapping("/api/accounts")
+public class AccountController {
+    private final AccountRepository repo;
+    public AccountController(AccountRepository repo) { this.repo = repo; }   // constructor injection
+
+    @GetMapping
+    public List&lt;Account&gt; all(@RequestParam(required = false) String product) {
+        return product == null ? repo.findAll() : repo.findByProduct(product);
+    }
+
+    @GetMapping("/{id}")
+    public Account one(@PathVariable Long id) {
+        return repo.findById(id).orElseThrow(() -&gt; new AccountNotFoundException(id));
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public Account create(@RequestBody Account a) { return repo.save(a); }
+}
+
+public interface AccountRepository extends JpaRepository&lt;Account, Long&gt; {
+    List&lt;Account&gt; findByProduct(String product);
+}</pre>
+    <p>Then be ready to answer three questions. How would you add validation (<code>@Valid</code>)? How would you page results (<code>Pageable</code>)? How would you test it (<code>@WebMvcTest</code> with MockMvc)?</p>
+  </section>
+
+  <section id="coding">
+    <h2>The coding round: a script to follow every time</h2>
+    <table>
+      <tr><th>Step</th><th>What you say</th><th>Time</th></tr>
+      <tr><td>1. Restate</td><td>"So I'm given … and I need to return …"</td><td>1 min</td></tr>
+      <tr><td>2. Clarify</td><td>"Can the input be empty? Are there duplicates? Is it case-sensitive? Should I keep ties?"</td><td>1–2 min</td></tr>
+      <tr><td>3. Example</td><td>Walk through a tiny input by hand and write down the expected output.</td><td>2 min</td></tr>
+      <tr><td>4. Approach</td><td>"A simple version is … which is O(n²). With a HashMap I can do it in O(n)." Get a nod before you code.</td><td>2–3 min</td></tr>
+      <tr><td>5. Code</td><td>Use clear names and small helper methods, and keep talking while you type.</td><td>10–15 min</td></tr>
+      <tr><td>6. Test</td><td>Run your example, then the edge cases: empty, one item, duplicates, bad data.</td><td>3 min</td></tr>
+      <tr><td>7. Complexity</td><td>"Time O(n), space O(n) for the map." Mention what you'd improve with more time.</td><td>1 min</td></tr>
+    </table>
+    <p style="margin-top:10px"><b>Karat questions often come in parts.</b> Part 2 builds on part 1, so write part 1 in a way that's easy to extend: a clean method and a clear data structure. Finishing part 1 cleanly and explaining part 2 is a good result.</p>
+    <p><b>If your code doesn't work:</b> say "Let me debug this", then add a print statement or trace one small input by hand. Debugging out loud is one of the five things on the scorecard.</p>
+  </section>
+
+  <section id="plan">
+    <h2>7-day plan</h2>
+    <table>
+      <tr><th>Day</th><th>Focus</th><th>Output</th></tr>
+      <tr><td>1</td><td>Ask the recruiter which technology and how long. Read this whole page. Say the intro out loud 5 times.</td><td>An intro you're comfortable with</td></tr>
+      <tr><td>2</td><td>SQL problems 1–7, timed, talking out loud. Review the SQL quick-fire questions.</td><td>7 queries written from memory</td></tr>
+      <tr><td>3</td><td>SQL problems 8–14, with extra time on reconciliation (Q9) and window functions.</td><td>The full SQL set done</td></tr>
+      <tr><td>4</td><td>Java P1–P3 on a timer in an empty file, then compare. Review the Java quick-fire questions.</td><td>3 problems working</td></tr>
+      <tr><td>5</td><td>Java P4–P6. Build the Spring Boot accounts API.</td><td>A running API you can describe</td></tr>
+      <tr><td>6</td><td><b>Mock interview</b> with Surya: 5 minutes of intro, 10 of resume questions, 30 of one SQL and one Java problem, all out loud and timed.</td><td>A list of weak spots</td></tr>
+      <tr><td>7</td><td>Redo whatever was weak in the mock. Answer the resume questions out loud once. Rest.</td><td>Ready</td></tr>
+    </table>
+  </section>
+
+  <section id="dayof">
+    <h2>Day of the interview</h2>
+    <ul class="check">
+      <li>Quiet room, a stable internet connection, laptop charging. Test the camera and microphone 15 minutes early.</li>
+      <li>Open the link from the invite in Chrome, and close Slack, Teams and email notifications.</li>
+      <li>Have water, a pen and paper ready for drawing examples, and your resume open.</li>
+      <li>Use a <b>personal laptop</b>, not the Infosys or Citi work machine.</li>
+      <li>In the first minute: smile, say the intro, and ask which language you can code in.</li>
+      <li>On every problem: restate → clarify → example → approach → code → test → complexity.</li>
+      <li>If you're stuck: say what you've tried and what you'll try next. Take hints gracefully.</li>
+      <li>At the end, ask one question, for example: "What does the team's work with data look like day to day?"</li>
+    </ul>
+  </section>
+
+  <section id="files">
+    <h2>Practice files</h2>
+    <div class="files">
+      <a href="practice/problems.md">practice/problems.md: every problem, without answers</a>
+      <a href="practice/sql/schema.sql">practice/sql/schema.sql: banking sample data (branches, customers, accounts, transactions, source and target balances)</a>
+      <a href="practice/sql/solutions.sql">practice/sql/solutions.sql: 14 tested SQL answers</a>
+      <a href="practice/java/KaratPractice.java">practice/java/KaratPractice.java: 6 Java problems with answers and self-checks (<code>java KaratPractice.java</code>)</a>
+    </div>
+    <p>No setup? Paste <code>schema.sql</code> and then a query into <a href="https://sqliteonline.com">sqliteonline.com</a>, and use any online Java runner for the Java file.</p>
+  </section>
+
+  <p class="foot">Built from the video "Karat Interview Explained" (Data With Hitesh) and Sudha's own resume. The format varies by company, so follow your invite's instructions.</p>
+</div>
+</body>
+</html>
