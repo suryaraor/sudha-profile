@@ -12,7 +12,8 @@ Business Analyst | Data Warehouse | Oracle SQL | Financial Services | Banking & 
 Business Analyst with 10+ years of experience across data warehouse, banking and financial systems.
 I turn business needs into clear requirements and make sure business-critical financial data is
 accurate, reconciled and production-ready — most recently on Citi's Funds Transfer Pricing (FTP)
-platform through Infosys.
+platform through Infosys. Experienced in querying and analyzing large-scale enterprise datasets
+using SQL and Apache Impala in Hadoop ecosystems via Hue.
 
 What I do: gather and validate requirements with business and management teams; run source-to-target
 and SQL/HQL reconciliation across Oracle, Hive and Hadoop; lead UAT; schedule and validate jobs with
